@@ -170,7 +170,9 @@ export type SourceKind =
   | 'privat slægtstræ'
   | 'folketælling'
   | 'militært register'
-  | 'billede';
+  | 'billede'
+  | 'faglitteratur'
+  | 'navneopslag';
 
 export interface Source {
   id: string;

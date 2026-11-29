@@ -561,6 +561,34 @@ td s { color: var(--ink-3); text-decoration-color: var(--st-afvist); }
   .fv-child .card--family { width: 128px; }
 }
 
+/* ── Navnet Bjeld ───────────────────────────────────────────────── */
+.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin: 0 0 6px; font-weight: 600; }
+.name-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.name-fact { display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.name-fact--open { border-style: dashed; border-color: var(--line-strong); }
+.name-fact-k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+.name-fact-v { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+.legend-chip { display: inline-block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 4px; padding: 1px 6px; font-weight: 600; }
+.legend-chip--familie { color: var(--accent); background: var(--accent-soft); }
+.legend-chip--baggrund { color: var(--ink-2); background: var(--surface-3); }
+.name-timeline { list-style: none; margin: 16px 0 0; padding: 0; position: relative; }
+.name-timeline::before { content: ''; position: absolute; left: 110px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.nt { display: grid; grid-template-columns: 96px 1fr; gap: 28px; padding-bottom: 14px; position: relative; }
+.nt::before { content: ''; position: absolute; left: 105px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--line-strong); }
+.nt--familie::before { border-color: var(--accent); background: var(--accent); }
+.nt-date { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; padding-top: 4px; font-size: 0.9rem; }
+.nt-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.nt--baggrund .nt-card { background: transparent; border-style: dashed; }
+.nt-card h3 { margin: 6px 0 4px; }
+.nt-card p { color: var(--ink-2); font-size: 0.92rem; }
+@media (max-width: 760px) {
+  .name-timeline::before { left: 6px; }
+  .nt { grid-template-columns: 1fr; gap: 4px; padding-left: 26px; }
+  .nt::before { left: 1px; top: 4px; }
+  .nt-date { text-align: left; padding-top: 0; }
+  .name-fact-v { font-size: 1.25rem; }
+}
+
 /* ── Reduceret animation ────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }

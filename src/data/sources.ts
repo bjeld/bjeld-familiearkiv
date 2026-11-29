@@ -84,6 +84,12 @@ export const sources: Source[] = [
   { id: 'olhus-I87965', title: 'Privat slægtstræ (olhus.dk) – person I87965', kind: 'privat slægtstræ', url: 'https://www.olhus.dk/getperson.php?personID=I87965&tree=tree1' },
   { id: 'olhus-I84567', title: 'Privat slægtstræ (olhus.dk) – person I84567', kind: 'privat slægtstræ', url: 'https://www.olhus.dk/getperson.php?personID=I84567&tree=tree1' },
   { id: 'olhus-I80334', title: 'Privat slægtstræ (olhus.dk) – person I80334', kind: 'privat slægtstræ', url: 'https://www.olhus.dk/getperson.php?personID=I80334&tree=tree1' },
+  // ── Navnet Bjeld: historisk baggrund og navneopslag ────────────
+  { id: 'pedersen-navnelov-2001', title: 'Karl Peder Pedersen: “Navnet – det er stadig Jensen” (om danske navneregler og navneforandring)', kind: 'faglitteratur', url: 'https://themis.dk/synopsis/docs/Artikler/Navnet_det_er_stadig_Jensen.html', repository: 'Personalhistorisk Tidsskrift 2001, s. 200–221 (gengivet på themis.dk)', year: '2001', note: 'Forfatterangivelsen bygger på gengivelsen på themis.dk.' },
+  { id: 'lex-personnavn', title: 'Lex.dk – personnavn (lovgivning)', kind: 'faglitteratur', url: 'https://lex.dk/personnavn_(lovgivning)', repository: 'Den Store Danske / lex.dk' },
+  { id: 'navneguiden-bjeld', title: 'Navneguiden – efternavnet Bjeld', kind: 'navneopslag', url: 'https://www.navneguiden.dk/efternavne/bjeld', repository: 'navneguiden.dk' },
+  { id: 'ancestry-bjelde', title: 'Ancestry – Bjelde Surname Meaning', kind: 'navneopslag', url: 'https://www.ancestry.com/last-name-meaning/bjelde', repository: 'Ancestry.com', note: 'Kommerciel navneforklaring uden kildehenvisning.' },
+  { id: 'myheritage-bjelde', title: 'MyHeritage – Bjelde Last Name', kind: 'navneopslag', url: 'https://lastnames.myheritage.com/last-name/bjelde', repository: 'MyHeritage', note: 'Kommerciel navneforklaring uden kildehenvisning.' },
   { id: 'krarup-1946', title: 'Preben Krarup: Juhl-stamtavle, 1946', kind: 'trykt slægtshistorie', year: '1946', note: 'Supplerende kontrolmateriale; intet link registreret i undersøgelsen.' },
 ];
 

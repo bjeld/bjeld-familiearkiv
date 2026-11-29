@@ -3,6 +3,7 @@ import { personById } from './data/people';
 import { FamilyTree } from './components/FamilyTree/FamilyTree';
 import { FamilyView } from './components/FamilyView/FamilyView';
 import { Legend } from './components/Legend';
+import { NameHistory } from './components/NameHistory/NameHistory';
 import { PersonPanel } from './components/PersonPanel/PersonPanel';
 import { RelationDialog, type RelationRef } from './components/RelationDialog';
 import { Research } from './components/Research/Research';
@@ -10,7 +11,7 @@ import { Search } from './components/Search';
 import { FamilyTimeline } from './components/Timeline/Timeline';
 import { DEFAULT_FILTERS, ROOT_ID, type Filters } from './lib/graph';
 
-type View = 'overblik' | 'familie' | 'tidslinje' | 'forskning';
+type View = 'overblik' | 'familie' | 'tidslinje' | 'navnet' | 'forskning';
 interface Route {
   view: View;
   id?: string;
@@ -20,6 +21,7 @@ const VIEWS: { key: View; label: string; long?: string }[] = [
   { key: 'overblik', label: 'Overblik' },
   { key: 'familie', label: 'Familie' },
   { key: 'tidslinje', label: 'Tidslinje' },
+  { key: 'navnet', label: 'Navnet', long: ' Bjeld' },
   { key: 'forskning', label: 'Forskning', long: ' og kilder' },
 ];
 
@@ -27,7 +29,7 @@ const MOBILE_Q = '(max-width: 760px)';
 const isMobile = () => window.matchMedia(MOBILE_Q).matches;
 
 function parseHash(): Route | null {
-  const m = /^#\/(overblik|familie|tidslinje|forskning)(?:\/([^?]+))?/.exec(window.location.hash);
+  const m = /^#\/(overblik|familie|tidslinje|navnet|forskning)(?:\/([^?]+))?/.exec(window.location.hash);
   if (!m) return null;
   return { view: m[1] as View, id: m[2] ? decodeURIComponent(m[2]) : undefined };
 }
@@ -262,6 +264,7 @@ export default function App() {
             />
           )}
           {route.view === 'tidslinje' && <FamilyTimeline onSelectPerson={openPanel} />}
+          {route.view === 'navnet' && <NameHistory onSelectPerson={openPanel} />}
           {route.view === 'forskning' && <Research anchor={route.id} onSelectPerson={openPanel} />}
         </main>
         {panelOpen && (
@@ -276,6 +279,10 @@ export default function App() {
             onShowInTree={showInTree}
             onOpenRelation={setRelation}
             onOpenResearch={openResearch}
+            onOpenNameHistory={() => {
+              navigate({ view: 'navnet' });
+              if (mobile) setPanelOpen(false);
+            }}
           />
         )}
       </div>

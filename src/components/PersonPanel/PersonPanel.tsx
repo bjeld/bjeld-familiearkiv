@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { events } from '../../data/events';
+import { nameBearers } from '../../data/name-history';
 import { corrections, openQuestions, rejectedConfusions, researchLeads } from '../../data/research-notes';
 import { sourceById } from '../../data/sources';
 import type { Claim, LifeEvent, ParentChild } from '../../data/types';
@@ -21,6 +22,7 @@ interface Props {
   onShowInTree: (id: string) => void;
   onOpenRelation: (ref: RelationRef) => void;
   onOpenResearch: (anchor?: string) => void;
+  onOpenNameHistory: () => void;
 }
 
 function EventRow({ label, ev, missing }: { label: string; ev?: LifeEvent; missing: string }) {
@@ -61,7 +63,7 @@ function ClaimRow<T>({ claim, render }: { claim: Claim<T>; render: (v: T) => Rea
   );
 }
 
-export function PersonPanel({ personId, onClose, onSelectPerson, onShowFamily, onShowInTree, onOpenRelation, onOpenResearch }: Props) {
+export function PersonPanel({ personId, onClose, onSelectPerson, onShowFamily, onShowInTree, onOpenRelation, onOpenResearch, onOpenNameHistory }: Props) {
   const person = getPerson(personId);
   const portrait = portraitFor(person);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -171,6 +173,11 @@ export function PersonPanel({ personId, onClose, onSelectPerson, onShowFamily, o
 
         <section className="panel-section">
           <h3>Navn</h3>
+          {nameBearers.some((b) => b.personId === personId) && (
+            <button type="button" className="note-link" onClick={onOpenNameHistory}>
+              <span className="note-kind">Navnehistorie</span> Fra Hansen til Bjeld – hvornår og hvordan navnet kom ind i familien
+            </button>
+          )}
           <div className="fact">
             <div className="fact-label">Fuldt navn</div>
             <div className="fact-value">{person.fullName}</div>

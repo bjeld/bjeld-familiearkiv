@@ -200,3 +200,34 @@ describe('layout', () => {
     expect(v.links.some((l) => l.status === 'trykt')).toBe(false);
   });
 });
+
+describe('navnet Bjeld', async () => {
+  const { nameTimeline, nameBearers, meaningNotes } = await import('./name-history');
+
+  it('peger kun på kendte personer og kilder', () => {
+    for (const e of nameTimeline) {
+      e.personIds.forEach((id) => expect(personById.has(id), id).toBe(true));
+      e.citations.forEach((c) => expect(sourceById.has(c.sourceId), c.sourceId).toBe(true));
+    }
+    for (const b of nameBearers) expect(personById.has(b.personId)).toBe(true);
+    for (const m of meaningNotes) m.citations.forEach((c) => expect(sourceById.has(c.sourceId)).toBe(true));
+  });
+
+  it('navnebeviset 1907 er dokumenteret for Hilmar og Emilie, Rikards 1905 er uafklaret', () => {
+    const nb = nameTimeline.find((e) => e.id === 'nt-navnebevis-1907')!;
+    expect(nb.date).toMatchObject({ year: 1907, month: 5, day: 4 });
+    expect(nb.personIds.sort()).toEqual([P.emilie, P.hilmar].sort());
+    expect(nameTimeline.find((e) => e.id === 'nt-rikard-1905')!.status).toBe('uafklaret');
+  });
+
+  it('baggrundsoplysninger har ingen familiestatus og nævner ingen personer', () => {
+    for (const e of nameTimeline.filter((x) => x.kind === 'baggrund')) {
+      expect(e.status).toBeUndefined();
+      expect(e.personIds).toHaveLength(0);
+    }
+  });
+
+  it('Jens og Roma er ikke angivet som bærere af navnet', () => {
+    for (const id of [P.jens, P.roma]) expect(nameBearers.find((b) => b.personId === id)!.bjeld).toBe('Ikke dokumenteret');
+  });
+});
