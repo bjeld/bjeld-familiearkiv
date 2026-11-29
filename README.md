@@ -2,6 +2,10 @@
 
 Interaktiv præsentation af den undersøgte kandidatgren omkring bibliotekaren Sigurd Bjeld (1918–1997) og Vibeke Ingwersen.
 
+**Se siden:** https://bjeld.github.io/bjeld-familiearkiv/
+
+Siden udgives automatisk via GitHub Pages ved hvert push til `main`.
+
 **Forbehold:** Bibliotekaren og Sigurd Bjeld fra Viby ved Aarhus er ikke forbundet sikkert. De vises som to adskilte identiteter.
 
 ## Start
