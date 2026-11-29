@@ -1,0 +1,90 @@
+import type { Source } from './types';
+
+const RA = 'https://api.rigsarkivet.dk/ao/v1/images/';
+
+/**
+ * Kilder fra den tidligere undersøgelse. Ingen af dem er genkontrolleret
+ * i forbindelse med opbygningen af denne præsentation.
+ */
+export const sources: Source[] = [
+  // ── Sigurd og Vibeke ────────────────────────────────────────────
+  { id: 'ra-kristkirken-1918', title: 'Kristkirken, København – kirkebog 1918, fødte', kind: 'kirkebog', url: RA + '25485873', repository: 'Rigsarkivet', year: '1918' },
+  { id: 'ra-viuf-1944', title: 'Viuf sogn – kirkebog 1944, viede', kind: 'kirkebog', url: RA + '28962298', repository: 'Rigsarkivet', year: '1944' },
+  { id: 'bibliotekarstand-1950', title: 'Den danske Bibliotekarstand 1950', kind: 'fagbiografi', url: 'https://slaegtsbibliotek.dk/929072.pdf', repository: 'Danskernes Historie Online / Slægtsforskernes Bibliotek', year: '1950' },
+  { id: 'bibliotekarbiografi-1963', title: 'Bibliotekarbiografi 1963', kind: 'fagbiografi', url: 'https://slaegtsbibliotek.dk/2024/943966.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1963' },
+  { id: 'arkiv-6720465', title: 'Silkeborg Arkiv B27852 – portræt af bibliotekar Sigurd Bjeld (arkiv.dk)', kind: 'arkivregistrering', url: 'https://arkiv.dk/vis/6720465', repository: 'Silkeborg Arkiv', year: '1956' },
+  { id: 'arkiv-6720533', title: 'Silkeborg Arkiv B27854 – yderligere portræt af Sigurd Bjeld (arkiv.dk)', kind: 'arkivregistrering', url: 'https://arkiv.dk/vis/6720533', repository: 'Silkeborg Arkiv', year: '1956' },
+  { id: 'laererstand', title: 'Danmarks Lærerstand', kind: 'fagbiografi', url: 'https://slaegtsbibliotek.dk/2025/947666.pdf', repository: 'Slægtsforskernes Bibliotek' },
+
+  // ── Hilmar og Inger ─────────────────────────────────────────────
+  { id: 'ra-svendborg-vorfrue-1884', title: 'Svendborg Vor Frue – kirkebog, fødte 1884 (med marginalnote om navnebevis)', kind: 'kirkebog', url: RA + '30805392', repository: 'Rigsarkivet', year: '1884' },
+  { id: 'ra-holmens-1915', title: 'Holmens sogn, København – kirkebog 1915, viede', kind: 'kirkebog', url: RA + '25221489', repository: 'Rigsarkivet', year: '1915' },
+  { id: 'hfs-1919', title: 'Haandbog for Søværnet 1919', kind: 'årbog', url: 'https://www.marinehist.dk/hfs/1919-HfS.pdf', repository: 'Marinehistorisk Selskab', year: '1919', note: 'Hilmar findes i årgangene 1912–1920, men ikke i den undersøgte 1921-årgang.' },
+  { id: 'udnbr-1943', title: 'Under Dannebrog 1943', kind: 'årbog', url: 'https://marinehist.dk/orlogsbib/tidsskrifter/UDNBR/1943.pdf', repository: 'Marinehistorisk Selskab', year: '1943' },
+  { id: 'ra-kolding-nikolaj-1890', title: 'Kolding Sankt Nikolaj – kirkebog 1890, fødte', kind: 'kirkebog', url: RA + '74108338', repository: 'Rigsarkivet', year: '1890' },
+  { id: 'pt-aarbog-1958', title: 'Post- og Telegrafvæsenets årbog 1958', kind: 'årbog', url: 'https://slaegtsbibliotek.dk/922953.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1958' },
+
+  // ── Hans Peter Emil Hansen og børn ─────────────────────────────
+  { id: 'ra-svendborg-vorfrue-1853', title: 'Svendborg Vor Frue – kirkebog 1853, fødte', kind: 'kirkebog', url: RA + '30804302', repository: 'Rigsarkivet', year: '1853' },
+  { id: 'ra-svendborg-vorfrue-1917', title: 'Svendborg Vor Frue – kirkebog 1917, døde', kind: 'kirkebog', url: RA + '30808053', repository: 'Rigsarkivet', year: '1917' },
+  { id: 'svendborg-register-1903', title: 'Svendborg kommunale indbyggerregister 1903', kind: 'kommunalt register', url: 'https://slaegtsbibliotek.dk/927407.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1903' },
+  { id: 'svendborg-register-1893', title: 'Svendborg kommunale indbyggerregister 1893', kind: 'kommunalt register', url: 'https://slaegtsbibliotek.dk/920213.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1893' },
+  { id: 'fotohistorie-hansen', title: 'Fotohistorie.com – Hansen, Emil, Svendborg', kind: 'lokalhistorie', url: 'https://www.fotohistorie.com/hansen-emil-svendborg.html', repository: 'Fotohistorie.com' },
+  { id: 'ra-svendborg-vorfrue-1885', title: 'Svendborg Vor Frue – kirkebog, fødte 1885', kind: 'kirkebog', url: RA + '30805572', repository: 'Rigsarkivet', year: '1885' },
+  { id: 'silkeborg-mandtal-1915', title: 'Silkeborg mandtalslister 1915', kind: 'kommunalt register', url: 'https://historiskekilder.silkeborgarkiv.dk/mandtalslister?page=66', repository: 'Silkeborg Arkiv', year: '1915' },
+  { id: 'seminariebiografi', title: 'Seminariebiografi (Silkeborg Seminarium)', kind: 'fagbiografi', url: 'https://slaegtsbibliotek.dk/2023/935582.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'ra-svendborg-vorfrue-1888', title: 'Svendborg Vor Frue – kirkebog, fødte 1888 (pigesiden)', kind: 'kirkebog', url: RA + '30805598', repository: 'Rigsarkivet', year: '1888' },
+  { id: 'ra-svendborg-vorfrue-1888-dreng', title: 'Svendborg Vor Frue – kirkebog, fødte drenge 1888 (krydshenvisning)', kind: 'kirkebog', url: RA + '30805431', repository: 'Rigsarkivet', year: '1888' },
+  { id: 'ra-svendborg-vorfrue-1890', title: 'Svendborg Vor Frue – kirkebog, fødte 1890', kind: 'kirkebog', url: RA + '30805453', repository: 'Rigsarkivet', year: '1890' },
+  { id: 'pt-aarbog-1930', title: 'Post- og Telegrafvæsenets årbog 1930', kind: 'årbog', url: 'https://slaegtsbibliotek.dk/931549.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1930' },
+
+  // ── Juhl/Knudsen ────────────────────────────────────────────────
+  { id: 'kolding-vejviser-1887', title: 'Kolding Vejviser 1887', kind: 'vejviser', url: 'https://broad-sheep.files.svdcdn.com/production/files/publications/1887-hele-bogen.pdf?dm=1670331065', repository: 'Kolding Stadsarkiv', year: '1887' },
+  { id: 'kolding-vejviser-1894', title: 'Kolding Vejviser 1894', kind: 'vejviser', url: 'https://broad-sheep.files.svdcdn.com/production/files/publications/1894-hele-bogen.pdf?dm=1670331781', repository: 'Kolding Stadsarkiv', year: '1894' },
+  { id: 'handelsregister-1891', title: 'Handelsregistermateriale 1891 (“Christian Jensen Juhl”)', kind: 'kommunalt register', year: '1891', note: 'Usikkert spor; der er ikke registreret et link i undersøgelsen.' },
+
+  // ── Ingwersen/Hald ──────────────────────────────────────────────
+  { id: 'lorenzen-1942', title: 'Slægten Lorenzen fra Rinkenæs, 3. udgave, 1942', kind: 'trykt slægtshistorie', url: 'https://slaegtsbibliotek.dk/909892.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1942' },
+  { id: 'glud', title: 'Stamtavle over Familien Glud gennem 400 Aar', kind: 'trykt slægtshistorie', url: 'https://slaegtsbibliotek.dk/909549.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'koldingwiki-peter', title: 'KoldingWiki – Peter Ingwersen', kind: 'lokalhistorie', url: 'https://koldingwiki.dk/index.php?title=Peter_Ingwersen', repository: 'Kolding Stadsarkiv / KoldingWiki' },
+  { id: 'koldingwiki-wilhelm', title: 'KoldingWiki – Wilhelm Johannes Ingwersen', kind: 'lokalhistorie', url: 'https://koldingwiki.dk/index.php?title=Wilhelm_Johannes_Ingwersen', repository: 'Kolding Stadsarkiv / KoldingWiki' },
+
+  // ── Tidslinje: skole, vejvisere og telefonbøger ────────────────
+  { id: 'telefonhaandbog-1919', title: 'Telefonhåndbog 1919 (København)', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2024/941607.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1919' },
+  { id: 'fredericia-skole-1929', title: 'Fredericia kommunale højere Almenskole – skolemeddelelser 1929', kind: 'årbog', url: 'https://skolehistorie.dk/716323.pdf', repository: 'Skolehistorie.dk', year: '1929' },
+  { id: 'fredericia-skole-1938', title: 'Fredericia kommunale højere Almenskole – indbydelsesskrift 1938 (studentereksamen 1937)', kind: 'årbog', url: 'https://skolehistorie.dk/720576.pdf', repository: 'Skolehistorie.dk', year: '1938' },
+  { id: 'ssa-1953-1954', title: 'Silkeborg adressebog 1953–1954', kind: 'vejviser', url: 'https://silkeborgarkiv.dk/wp-content/uploads/2014/01/SSA1953-1954.pdf', repository: 'Silkeborg Arkiv', year: '1953–1954' },
+  { id: 'ssa-1954-1955', title: 'Silkeborg adressebog 1954–1955', kind: 'vejviser', url: 'https://silkeborgarkiv.dk/wp-content/uploads/2014/01/SSA1954-1955.pdf', repository: 'Silkeborg Arkiv', year: '1954–1955' },
+  { id: 'ssa-1955-1956', title: 'Silkeborg adressebog 1955–1956', kind: 'vejviser', url: 'https://silkeborgarkiv.dk/wp-content/uploads/2014/01/SSA1955-1956.pdf', repository: 'Silkeborg Arkiv', year: '1955–1956' },
+  { id: 'tn-1954', title: 'Silkeborg telefonbog 1954', kind: 'vejviser', url: 'https://silkeborgarkiv.dk/wp-content/uploads/2015/01/tn1954.pdf', repository: 'Silkeborg Arkiv', year: '1954' },
+  { id: 'tn-1955', title: 'Silkeborg telefonbog 1955', kind: 'vejviser', url: 'https://www.silkeborgarkiv.dk/wp-content/uploads/2015/01/tn1955.pdf', repository: 'Silkeborg Arkiv', year: '1955' },
+  { id: 'tn-1957', title: 'Silkeborg telefonbog 1957', kind: 'vejviser', url: 'https://silkeborgarkiv.dk/wp-content/uploads/2015/01/tn1957.pdf', repository: 'Silkeborg Arkiv', year: '1957' },
+  { id: 'rigstelefon-1959', title: 'Rigstelefonkatalog 1959', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2025/953020.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1959' },
+  { id: 'oestjydsk-hjemstavn-1959', title: 'Østjydsk Hjemstavn 1959', kind: 'årbog', url: 'https://slaegtsbibliotek.dk/935059.pdf', repository: 'Slægtsforskernes Bibliotek', year: '1959' },
+
+  // ── Arkivspor ───────────────────────────────────────────────────
+  { id: 'arkiv-1352292', title: 'Fredericia Stadsarkiv A1932 – Kristian Bjeld (skitser, fotoalbums, løse fotos)', kind: 'arkivregistrering', url: 'https://arkiv.dk/vis/1352292', repository: 'Fredericia Stadsarkiv' },
+  { id: 'arkiv-1350779', title: 'Fredericia Stadsarkiv A334 – bibliotekar Sigurd Bjeld (personarkiv)', kind: 'arkivregistrering', url: 'https://arkiv.dk/vis/1350779', repository: 'Fredericia Stadsarkiv' },
+  { id: 'arkiv-4328971', title: 'Silkeborg Avis 3. marts 1956 – interview om tegnearbejde (U3691)', kind: 'arkivregistrering', url: 'https://arkiv.dk/vis/4328971', repository: 'Silkeborg Arkiv', year: '1956' },
+  { id: 'laegdsrulle-1939', title: 'Lægdsrulleregister København 1939 L – “Sigurd Bjeld”, L-5-1536', kind: 'militært register', url: 'https://cs.rigsarkivet.dk/picture/view-values/666426?selectedTab=111', repository: 'Rigsarkivet', year: '1939' },
+  { id: 'ft-1921-roeddinggade-1', title: 'Folketælling 1921, Røddinggade 9 (opslag 1)', kind: 'folketælling', url: 'https://ao.sa.dk/ao/data.ashx?bid=13655602', repository: 'Rigsarkivet', year: '1921' },
+  { id: 'ft-1921-roeddinggade-2', title: 'Folketælling 1921, Røddinggade 9 (opslag 2)', kind: 'folketælling', url: 'https://ao.sa.dk/ao/data.ashx?bid=13655603', repository: 'Rigsarkivet', year: '1921' },
+  { id: 'ft-1921-roeddinggade-3', title: 'Folketælling 1921, Røddinggade 9 (opslag 3)', kind: 'folketælling', url: 'https://ao.sa.dk/ao/data.ashx?bid=13655604', repository: 'Rigsarkivet', year: '1921' },
+  { id: 'viby-vejviser-940150', title: 'Viby-adressebog (eksempel)', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2024/940150.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'viby-vejviser-940151', title: 'Viby-adressebog (eksempel)', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2024/940151.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'viby-vejviser-940126', title: 'Viby-adressebog (eksempel)', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2024/940126.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'viby-vejviser-954986', title: 'Viby-adressebog (eksempel)', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2026/954986.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'viby-vejviser-954987', title: 'Viby-adressebog (eksempel)', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2026/954987.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'viby-vejviser-954988', title: 'Viby-adressebog (eksempel)', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2026/954988.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'viby-vejviser-940155', title: 'Viby-adressebog (eksempel)', kind: 'vejviser', url: 'https://slaegtsbibliotek.dk/2024/940155.pdf', repository: 'Slægtsforskernes Bibliotek' },
+  { id: 'arkiv-2719910', title: 'Arkiv.dk – samlepost for Viby-adressebøger', kind: 'arkivregistrering', url: 'https://arkiv.dk/vis/2719910' },
+
+  // ── Afvist Juhl/Birch-gren ──────────────────────────────────────
+  { id: 'ra-kolding-aegteskabsbog-1925', title: 'Kolding Kommunes ægteskabsbog 1925 (borgerlige vielser)', kind: 'kommunalt register', url: RA + '47412726', repository: 'Rigsarkivet', year: '1925' },
+  { id: 'olhus-I87965', title: 'Privat slægtstræ (olhus.dk) – person I87965', kind: 'privat slægtstræ', url: 'https://www.olhus.dk/getperson.php?personID=I87965&tree=tree1' },
+  { id: 'olhus-I84567', title: 'Privat slægtstræ (olhus.dk) – person I84567', kind: 'privat slægtstræ', url: 'https://www.olhus.dk/getperson.php?personID=I84567&tree=tree1' },
+  { id: 'olhus-I80334', title: 'Privat slægtstræ (olhus.dk) – person I80334', kind: 'privat slægtstræ', url: 'https://www.olhus.dk/getperson.php?personID=I80334&tree=tree1' },
+  { id: 'krarup-1946', title: 'Preben Krarup: Juhl-stamtavle, 1946', kind: 'trykt slægtshistorie', year: '1946', note: 'Supplerende kontrolmateriale; intet link registreret i undersøgelsen.' },
+];
+
+export const sourceById = new Map(sources.map((s) => [s.id, s]));

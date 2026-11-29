@@ -1,0 +1,108 @@
+import type { IdentityHypothesis, ParentChild, Union } from './types';
+import { P, cite, glud, lorenzen78 } from './people';
+
+const lorenzen35 = cite('lorenzen-1942', 'side 35');
+const lorenzen78to80 = cite('lorenzen-1942', 'side 78–80');
+const viuf = cite('ra-viuf-1944', 'side 209, nr. 3');
+const holmens = cite('ra-holmens-1915', 'side 198, nr. 87');
+const emilDoed = cite('ra-svendborg-vorfrue-1917', 'side 81, nederste indførsel');
+const ingerFoedsel = cite('ra-kolding-nikolaj-1890', 'side 203, nr. 130');
+
+/** Hvert ægteskab/forældrepar er en særskilt familieenhed. */
+export const unions: Union[] = [
+  { id: 'u-sigurd-vibeke', partners: [P.sigurd, P.vibeke], kind: 'ægteskab', status: 'kirkebog', citations: [viuf], marriageEventId: 'ev-sigurd-vibeke-vielse' },
+  { id: 'u-hilmar-inger', partners: [P.hilmar, P.inger], kind: 'ægteskab', status: 'kirkebog', citations: [holmens], marriageEventId: 'ev-hilmar-inger-vielse' },
+  {
+    id: 'u-emil-petrine', partners: [P.emil, P.petrine], kind: 'ægteskab', order: 1, orderFor: P.emil, status: 'kirkebog',
+    citations: [emilDoed, cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')],
+    note: 'Første ægteskab. Begge nævnt som forældre i børnenes fødselsindførsler; Petrine omtales som afdød første hustru i 1917. Vielsesdatoen er ikke fundet.',
+  },
+  {
+    id: 'u-emil-annasofie', partners: [P.emil, P.annaSofie], kind: 'ægteskab', order: 2, orderFor: P.emil, status: 'kirkebog',
+    citations: [emilDoed],
+    note: 'Andet ægteskab. Anna Sofie omtales som efterlevende hustru i 1917. Vielsesdatoen er ikke fundet. Ingen børn er knyttet til dette ægteskab.',
+  },
+  {
+    id: 'u-emilie-neisig', partners: [P.emilie, P.neisig], kind: 'ægteskab', status: 'fagbiografi',
+    citations: [cite('seminariebiografi', 'side 162')],
+    note: 'Gift med lærer Neisig i Nakskov. Ægtefællens fornavn er ikke bevist; Asger I. Neisig er kun en kandidat.',
+  },
+  {
+    id: 'u-christian-helene', partners: [P.christianJuhl, P.helene], kind: 'forældrepar', status: 'kirkebog',
+    citations: [ingerFoedsel],
+    note: 'Nævnt som forældre i datterens fødselsindførsel 1890. Vielsen er ikke fundet.',
+  },
+  {
+    id: 'u-peter-johanne', partners: [P.peter1887, P.johanneHald], kind: 'ægteskab', status: 'kirkebog',
+    citations: [viuf, lorenzen78], marriageEventId: 'ev-peter-johanne-vielse',
+    note: 'Forældreparret er dokumenteret gennem Vibekes originale vielse. Vielsesdatoen 5. oktober 1913 bygger på trykt slægtshistorie.',
+  },
+  { id: 'u-vilhelm-johanne', partners: [P.vilhelm1861, P.johanneLorenzen], kind: 'ægteskab', status: 'trykt', citations: [lorenzen35, lorenzen78], marriageEventId: 'ev-vilhelm-johanne-vielse' },
+  { id: 'u-peteraeldre-alvilda', partners: [P.peterAeldre, P.alvilda], kind: 'partner/ægtefælle', status: 'trykt', citations: [lorenzen35], note: 'Partner/ægtefælle ifølge den trykte slægtshistorie.' },
+  { id: 'u-andreas-anne', partners: [P.andreasHald, P.anneMalene], kind: 'forældrepar', status: 'trykt', citations: [lorenzen78, cite('glud', 'side 38')] },
+];
+
+const pc = (
+  id: string, parentId: string, childId: string, role: 'far' | 'mor',
+  status: ParentChild['status'], citations: ParentChild['citations'], unionId?: string, note?: string,
+): ParentChild => ({ id, parentId, childId, role, status, citations, unionId, note });
+
+const sibs = [P.charlotte, P.germine, P.heinrich, P.christianI, P.carlJohan, P.anna, P.carlaJohanne, P.johannes];
+
+/** Hvert forælder–barn-forhold for sig. */
+export const parentChild: ParentChild[] = [
+  // Sigurd
+  pc('pc-hilmar-sigurd', P.hilmar, P.sigurd, 'far', 'kirkebog', [cite('ra-kristkirken-1918', 'side 33')], 'u-hilmar-inger'),
+  pc('pc-inger-sigurd', P.inger, P.sigurd, 'mor', 'kirkebog', [cite('ra-kristkirken-1918', 'side 33')], 'u-hilmar-inger'),
+  // Vibeke
+  pc('pc-peter-vibeke', P.peter1887, P.vibeke, 'far', 'kirkebog', [viuf], 'u-peter-johanne'),
+  pc('pc-johanne-vibeke', P.johanneHald, P.vibeke, 'mor', 'kirkebog', [viuf], 'u-peter-johanne'),
+  // Vibekes søskende – trykt slægtshistorie
+  ...[P.wilhelm1914, P.bodil, P.kirsten].flatMap((c) => [
+    pc(`pc-peter-${c}`, P.peter1887, c, 'far', 'trykt', [glud], 'u-peter-johanne'),
+    pc(`pc-johanne-${c}`, P.johanneHald, c, 'mor', 'trykt', [glud], 'u-peter-johanne'),
+  ]),
+  // Hilmar og hans dokumenterede helsøskende
+  pc('pc-emil-hilmar', P.emil, P.hilmar, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')], 'u-emil-petrine'),
+  pc('pc-petrine-hilmar', P.petrine, P.hilmar, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')], 'u-emil-petrine'),
+  pc('pc-emil-emilie', P.emil, P.emilie, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1885', 'side 257, nr. 71')], 'u-emil-petrine'),
+  pc('pc-petrine-emilie', P.petrine, P.emilie, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1885', 'side 257, nr. 71')], 'u-emil-petrine'),
+  pc('pc-emil-svend', P.emil, P.svend, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1888', 'side 283, nr. 28'), cite('ra-svendborg-vorfrue-1888-dreng', 'side 121')], 'u-emil-petrine'),
+  pc('pc-petrine-svend', P.petrine, P.svend, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1888', 'side 283, nr. 28')], 'u-emil-petrine'),
+  pc('pc-emil-rikard', P.emil, P.rikard, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1890', 'side 143, nr. 24')], 'u-emil-petrine'),
+  pc('pc-petrine-rikard', P.petrine, P.rikard, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1890', 'side 143, nr. 24')], 'u-emil-petrine', 'Moderens efternavn skrevet Christiansen/Christensen.'),
+  // Jens og Roma: kun faderen er dokumenteret
+  pc('pc-emil-jens', P.emil, P.jens, 'far', 'kommunalt', [cite('svendborg-register-1893')], undefined, 'Udtrykkeligt angivet som søn af H. P. E. Hansen. Moderen er ikke dokumenteret.'),
+  pc('pc-emil-roma', P.emil, P.roma, 'far', 'kommunalt', [cite('svendborg-register-1893')], undefined, 'Angivet som datter af H. P. E. Hansen og hustru; hustruen er ikke navngivet og ikke særskilt verificeret.'),
+  // Inger
+  pc('pc-christian-inger', P.christianJuhl, P.inger, 'far', 'kirkebog', [ingerFoedsel, cite('ra-holmens-1915', 'side 198, nr. 87')], 'u-christian-helene'),
+  pc('pc-helene-inger', P.helene, P.inger, 'mor', 'kirkebog', [ingerFoedsel, cite('ra-holmens-1915', 'side 198, nr. 87')], 'u-christian-helene'),
+  // Peter 1887
+  pc('pc-vilhelm-peter', P.vilhelm1861, P.peter1887, 'far', 'trykt', [lorenzen78], 'u-vilhelm-johanne'),
+  pc('pc-johanneL-peter', P.johanneLorenzen, P.peter1887, 'mor', 'trykt', [lorenzen78], 'u-vilhelm-johanne'),
+  // Peters søskende – foreløbig sidegren
+  ...sibs.flatMap((c) => [
+    pc(`pc-vilhelm-${c}`, P.vilhelm1861, c, 'far', 'trykt', [lorenzen78to80], 'u-vilhelm-johanne'),
+    pc(`pc-johanneL-${c}`, P.johanneLorenzen, c, 'mor', 'trykt', [lorenzen78to80], 'u-vilhelm-johanne'),
+  ]),
+  // Vilhelm 1861
+  pc('pc-peteraeldre-vilhelm', P.peterAeldre, P.vilhelm1861, 'far', 'trykt', [lorenzen35], 'u-peteraeldre-alvilda'),
+  pc('pc-alvilda-vilhelm', P.alvilda, P.vilhelm1861, 'mor', 'trykt', [lorenzen35], 'u-peteraeldre-alvilda'),
+  // Johanne Marie Hald
+  pc('pc-andreas-johanne', P.andreasHald, P.johanneHald, 'far', 'trykt', [lorenzen78, cite('glud', 'side 38')], 'u-andreas-anne'),
+  pc('pc-anne-johanne', P.anneMalene, P.johanneHald, 'mor', 'trykt', [lorenzen78, cite('glud', 'side 38')], 'u-andreas-anne'),
+];
+
+/** Mulige identiteter – vises aldrig som slægtslinje. */
+export const identityHypotheses: IdentityHypothesis[] = [
+  {
+    id: 'id-sigurd-viby-bibliotekar',
+    personA: P.sigurdViby,
+    personB: P.sigurd,
+    label: 'Mulig samme person · ikke bekræftet',
+    status: 'uafklaret',
+    explanation:
+      'Sigurd Bjeld med tilknytning til Viby ved Aarhus er udgangspunktet for familieundersøgelsen. Bibliotekaren Sigurd Bjeld, født 21. juni 1918 i København, er undersøgt grundigt, men der er ingen dokumenteret Viby-forbindelse. De to identiteter holdes adskilt, og bibliotekarens aner er ikke bekræftet som Viby-Sigurds aner.',
+    citations: [cite('arkiv-2719910'), cite('oestjydsk-hjemstavn-1959', 'side 107')],
+  },
+];

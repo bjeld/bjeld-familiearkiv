@@ -1,0 +1,202 @@
+import { describe, expect, it } from 'vitest';
+import { events } from './events';
+import { P, people, personById } from './people';
+import { portraits } from './portraits';
+import { identityHypotheses, parentChild, unions } from './relationships';
+import { corrections, openQuestions, rejectedConfusions, researchLeads } from './research-notes';
+import { sourceById, sources } from './sources';
+import type { Citation } from './types';
+import { childGroups, DEFAULT_FILTERS, lifespan, parentLinks, unionsOf, visibleSet } from '../lib/graph';
+import { formatDate, formatYear } from '../lib/dates';
+import { computeLayout } from '../lib/layout';
+
+const allCitations = (): Citation[] => [
+  ...events.flatMap((e) => e.citations),
+  ...unions.flatMap((u) => u.citations),
+  ...parentChild.flatMap((l) => l.citations),
+  ...identityHypotheses.flatMap((h) => h.citations),
+  ...people.flatMap((p) => [...p.occupations, ...p.residences, ...p.variants].flatMap((c) => c.citations)),
+  ...openQuestions.flatMap((q) => q.citations),
+  ...rejectedConfusions.flatMap((r) => r.citations),
+  ...researchLeads.flatMap((r) => r.citations),
+  ...corrections.flatMap((c) => c.citations),
+];
+
+describe('identiteter', () => {
+  it('alle personer har entydige ID’er', () => {
+    const ids = [...people.map((p) => p.id), ...rejectedConfusions.flatMap((r) => r.people.map((p) => p.id))];
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('alle relationer og begivenheder peger på eksisterende personer', () => {
+    for (const u of unions) u.partners.forEach((id) => expect(personById.has(id), id).toBe(true));
+    for (const l of parentChild) [l.parentId, l.childId].forEach((id) => expect(personById.has(id), id).toBe(true));
+    for (const e of events) e.personIds.forEach((id) => expect(personById.has(id), `${e.id}: ${id}`).toBe(true));
+  });
+
+  it('alle kildehenvisninger peger på kendte kilder', () => {
+    for (const c of allCitations()) expect(sourceById.has(c.sourceId), c.sourceId).toBe(true);
+    expect(new Set(sources.map((s) => s.id)).size).toBe(sources.length);
+  });
+
+  it('de to Peter Margarth Ingwersen holdes adskilt', () => {
+    const peters = people.filter((p) => p.fullName === 'Peter Margarth Ingwersen');
+    expect(peters.map((p) => p.id).sort()).toEqual([P.peter1887, P.peterAeldre].sort());
+    const parentOfYounger = parentLinks(P.peter1887).map((l) => l.parentId);
+    expect(parentOfYounger).not.toContain(P.peterAeldre);
+    expect(parentLinks(P.vilhelm1861).map((l) => l.parentId)).toContain(P.peterAeldre);
+    expect(events.filter((e) => e.personIds.includes(P.peterAeldre) && e.type === 'fødsel')).toHaveLength(0);
+  });
+
+  it('de to Inger Kristine Juhl holdes adskilt, og Juhl/Birch-grenen er ikke forbundet', () => {
+    expect(people.filter((p) => p.fullName === 'Inger Kristine Juhl')).toHaveLength(1);
+    const rejectedIds = new Set(rejectedConfusions.flatMap((r) => r.people.map((p) => p.id)));
+    expect(rejectedIds.has('afvist-inger-kristine-juhl-1883')).toBe(true);
+    const graphIds = [...unions.flatMap((u) => u.partners), ...parentChild.flatMap((l) => [l.parentId, l.childId]), ...events.flatMap((e) => e.personIds)];
+    for (const id of graphIds) expect(rejectedIds.has(id)).toBe(false);
+    const names = people.map((p) => p.fullName);
+    for (const n of ['Andreas Pedersen Juhl', 'Lise/Llise Karentine Birch', 'Jens Peter Larsen', 'Niss Christensen Juhl']) expect(names).not.toContain(n);
+  });
+
+  it('Viby-identiteten forbliver uafklaret og uden slægtslinjer', () => {
+    const viby = personById.get(P.sigurdViby)!;
+    expect(viby.group).toBe('uafklaret-identitet');
+    expect(unions.some((u) => u.partners.includes(P.sigurdViby))).toBe(false);
+    expect(parentChild.some((l) => l.parentId === P.sigurdViby || l.childId === P.sigurdViby)).toBe(false);
+    expect(events.some((e) => e.personIds.includes(P.sigurdViby))).toBe(false);
+    expect(identityHypotheses).toHaveLength(1);
+    expect(identityHypotheses[0].status).toBe('uafklaret');
+    expect(identityHypotheses[0].label).toBe('Mulig samme person · ikke bekræftet');
+  });
+
+  it('Kristian Bjeld er ikke indsat som slægtning', () => {
+    expect(people.some((p) => p.name.includes('Kristian'))).toBe(false);
+  });
+});
+
+describe('relationer', () => {
+  it('Jens Kristen Alfred har ikke Petrine som mor', () => {
+    const links = parentLinks(P.jens);
+    expect(links.map((l) => l.parentId)).toEqual([P.emil]);
+    expect(links[0].unionId).toBeUndefined();
+  });
+
+  it('Roma har kun en dokumenteret far', () => {
+    expect(parentLinks(P.roma).map((l) => l.parentId)).toEqual([P.emil]);
+  });
+
+  it('Emils to ægteskaber er særskilte familieenheder i rigtig rækkefølge', () => {
+    const us = unionsOf(P.emil);
+    expect(us.map((u) => u.id)).toEqual(['u-emil-petrine', 'u-emil-annasofie']);
+    expect(us.map((u) => u.order)).toEqual([1, 2]);
+  });
+
+  it('ingen børn er knyttet til Anna Sofie', () => {
+    expect(parentChild.some((l) => l.parentId === P.annaSofie || l.unionId === 'u-emil-annasofie')).toBe(false);
+    const g = childGroups(P.emil).find((x) => x.union?.id === 'u-emil-annasofie');
+    expect(g?.children).toHaveLength(0);
+  });
+
+  it('Sigurd og Vibeke har ingen oprettede børn', () => {
+    expect(parentChild.some((l) => l.parentId === P.sigurd || l.parentId === P.vibeke)).toBe(false);
+  });
+
+  it('Neisigs fornavn er ikke indsat', () => {
+    expect(personById.get(P.neisig)!.fullName).not.toMatch(/Asger/);
+  });
+
+  it('Hans Peter Emil Hansen har ingen indsatte forældre', () => {
+    expect(parentLinks(P.emil)).toHaveLength(0);
+  });
+
+  it('forælder–barn-relationer med familieenhed stemmer med enhedens partnere', () => {
+    for (const l of parentChild) {
+      if (!l.unionId) continue;
+      const u = unions.find((x) => x.id === l.unionId)!;
+      expect(u.partners).toContain(l.parentId);
+    }
+  });
+});
+
+describe('datoer', () => {
+  const birth = (id: string) => events.find((e) => e.type === 'fødsel' && e.personIds.includes(id))!;
+
+  it('Emilies fødselsår er 1885', () => {
+    expect(birth(P.emilie).date).toMatchObject({ precision: 'exact', year: 1885, month: 12, day: 22 });
+  });
+
+  it('Ingers fødselsdato er 19. oktober 1890', () => {
+    expect(formatDate(birth(P.inger).date)).toBe('19. oktober 1890');
+  });
+
+  it('Solbakkevej er nr. 53', () => {
+    const ev = events.find((e) => e.id === 'ev-sigurd-solbakkevej')!;
+    expect(ev.place).toBe('Solbakkevej 53, Silkeborg');
+    const res = personById.get(P.sigurd)!.residences.map((r) => r.value.place);
+    expect(res).toContain('Solbakkevej 53, Silkeborg');
+    expect(res.some((p) => /Solbakkevej 3\b/.test(p))).toBe(false);
+  });
+
+  it('aldersangivelser giver kun omtrentlige år', () => {
+    expect(birth(P.roma).date).toEqual({ precision: 'about', year: 1883, derivation: '10 år i 1893' });
+    expect(birth(P.helene).date.precision).toBe('about');
+    expect(birth(P.helene).date.day).toBeUndefined();
+    expect(formatDate(birth(P.roma).date)).toBe('ca. 1883');
+  });
+
+  it('“før”-datoer, årti og kun-år vises korrekt', () => {
+    const petrineDeath = events.find((e) => e.id === 'ev-petrine-doed')!;
+    expect(formatDate(petrineDeath.date)).toBe('før 22. februar 1917');
+    expect(formatYear(petrineDeath.date)).toBe('før 1917');
+    expect(formatDate(birth(P.jens).date)).toBe('ca. 1870’erne');
+    expect(lifespan(P.sigurd)).toBe('1918 – 1997');
+    expect(lifespan(P.vibeke)).toBe('1918 – ?');
+    expect(lifespan(P.andreasHald)).toBe('Livsdata ukendte');
+  });
+
+  it('ukendte datoer opfindes ikke', () => {
+    for (const id of [P.peterAeldre, P.alvilda, P.andreasHald, P.anneMalene, P.annaSofie, P.christianJuhl, P.neisig, P.sigurdViby]) {
+      expect(events.some((e) => (e.type === 'fødsel' || e.type === 'død') && e.personIds.includes(id) && e.date.precision !== 'unknown')).toBe(false);
+    }
+    for (const id of [P.hilmar, P.inger, P.vibeke]) {
+      expect(events.some((e) => e.type === 'død' && e.personIds.includes(id))).toBe(false);
+    }
+  });
+});
+
+describe('portrætter', () => {
+  it('portrætterne tilhører de rigtige personer og har kreditering', () => {
+    const map = Object.fromEntries(portraits.map((p) => [p.personId, p]));
+    expect(Object.keys(map).sort()).toEqual([P.emil, P.peter1887, P.sigurd].sort());
+    for (const p of portraits) {
+      expect(p.credit.length).toBeGreaterThan(10);
+      expect(p.sourcePageUrl).toMatch(/^https:\/\//);
+      expect(personById.get(p.personId)!.portraitId).toBe(p.id);
+    }
+    expect(map[P.sigurd].archiveRef).toBe('B27852');
+    expect(map[P.peter1887].archiveRef).toBe('B5225');
+  });
+});
+
+describe('layout', () => {
+  it('kort overlapper ikke, og Viby-identiteten har ingen slægtslinje', () => {
+    for (const filters of [DEFAULT_FILTERS, { showSideBranches: false, showPrinted: true }, { showSideBranches: true, showPrinted: false }, { showSideBranches: false, showPrinted: false }]) {
+      const layout = computeLayout(visibleSet(filters));
+      const byRow = new Map<number, typeof layout.nodes>();
+      layout.nodes.forEach((n) => byRow.set(n.row, [...(byRow.get(n.row) ?? []), n]));
+      for (const row of byRow.values()) {
+        const sorted = [...row].sort((a, b) => a.x - b.x);
+        for (let i = 1; i < sorted.length; i++) expect(sorted[i].x).toBeGreaterThanOrEqual(sorted[i - 1].x + sorted[i - 1].w + 20);
+      }
+      const vibyEdges = layout.edges.filter((e) => e.personIds.includes(P.sigurdViby));
+      expect(vibyEdges.every((e) => e.kind === 'identity')).toBe(true);
+    }
+  });
+
+  it('trykte relationer kan skjules', () => {
+    const v = visibleSet({ showSideBranches: true, showPrinted: false });
+    expect(v.persons.has(P.peterAeldre)).toBe(false);
+    expect(v.persons.has(P.peter1887)).toBe(true);
+    expect(v.links.some((l) => l.status === 'trykt')).toBe(false);
+  });
+});
