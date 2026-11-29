@@ -91,6 +91,9 @@ export const sources: Source[] = [
   { id: 'ancestry-bjelde', title: 'Ancestry – Bjelde Surname Meaning', kind: 'navneopslag', url: 'https://www.ancestry.com/last-name-meaning/bjelde', repository: 'Ancestry.com', note: 'Kommerciel navneforklaring uden kildehenvisning.' },
   { id: 'myheritage-bjelde', title: 'MyHeritage – Bjelde Last Name', kind: 'navneopslag', url: 'https://lastnames.myheritage.com/last-name/bjelde', repository: 'MyHeritage', note: 'Kommerciel navneforklaring uden kildehenvisning.' },
   { id: 'krarup-1946', title: 'Preben Krarup: Juhl-stamtavle, 1946', kind: 'trykt slægtshistorie', year: '1946', note: 'Supplerende kontrolmateriale; intet link registreret i undersøgelsen.' },
+
+  // ── Familiens egne papirer ─────────────────────────────────────
+  { id: 'privat-breve-1969-70', title: 'Privat familiearkiv – håndskrevne breve, seddel og kalenderblade 1969–70', kind: 'privat familiearkiv', repository: 'Familiens egne gemmer', year: '1969–1970', note: 'Fotograferet i plastlommer. Aflæsningen er foreløbig og bygger på ét foto.' },
 ];
 
 export const sourceById = new Map(sources.map((s) => [s.id, s]));

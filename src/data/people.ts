@@ -166,6 +166,7 @@ export const people: Person[] = [
     ],
     uncertainties: [
       'Dødsdato er ikke fastslået.',
+      'Familiens egne papirer rummer breve underskrevet “Far” (1969) og et kalenderblad fra maj 1970 skrevet af en forælder til en Sigurd. Hvis det er Hilmar, levede han endnu som 85–86-årig. Det er ikke bekræftet.',
       'Han findes ikke i den undersøgte 1921-årgang af Søværnets håndbog.',
       '“Maskinmester Bjeld” i Marineforeningens Fredericia-afdeling 1943 er sandsynligvis Hilmar, men fornavnet mangler.',
       'Hvorfor familien valgte navnet Bjeld, er ikke undersøgt. Svendborg Byfogeds navneforandringsmateriale er katalogiseret, men var ikke digitalt tilgængeligt.',
@@ -191,7 +192,10 @@ export const people: Person[] = [
       'Moderens navn er Helene Kamilla – ikke den tidligere arbejdsaflæsning Mette Kamilla.',
       'Hun er IKKE navnefællen Inger Kristine Juhl, født 5. juli 1883, fra det private Juhl/Birch-slægtstræ.',
     ],
-    uncertainties: ['Dødsdato er ikke fastslået.'],
+    uncertainties: [
+      'Dødsdato er ikke fastslået.',
+      'Et kalenderblad fra maj 1970 i familiens egne papirer er skrevet af en forælder til en Sigurd. Det kan være hende – håndskriften er ikke sammenlignet.',
+    ],
     summary: 'Født i Kolding 1890 som datter af murer Christian Jessen Juhl. Gift 1915 med Hilmar Hansen Bjeld. Telefonassistent, fra 1921 i Fredericia.',
   },
 

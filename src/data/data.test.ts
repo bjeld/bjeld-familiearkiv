@@ -231,3 +231,24 @@ describe('navnet Bjeld', async () => {
     for (const id of [P.jens, P.roma]) expect(nameBearers.find((b) => b.personId === id)!.bjeld).toBe('Ikke dokumenteret');
   });
 });
+
+describe('familiens egne papirer', async () => {
+  const { familyPapers } = await import('./family-papers');
+  const { identityHypotheses: ids } = await import('./relationships');
+
+  it('alle citater peger på kilden', () => {
+    for (const it of familyPapers.items) it.citations.forEach((c) => expect(sourceById.has(c.sourceId)).toBe(true));
+  });
+
+  it('1970-oplysningerne er ikke stærkere end sandsynlig/uafklaret', () => {
+    expect(events.find((e) => e.id === 'ev-sigurd-biblioteksbladet-1970')!.status).toBe('sandsynlig');
+    expect(events.find((e) => e.id === 'ev-foraeldre-kalenderblad-1970')!.status).toBe('uafklaret');
+  });
+
+  it('ingen dødsdatoer for Hilmar og Inger, ingen nye personer og Viby stadig uafklaret', () => {
+    for (const id of [P.hilmar, P.inger]) expect(events.some((e) => e.type === 'død' && e.personIds.includes(id))).toBe(false);
+    expect(people.some((p) => /søren/i.test(p.name))).toBe(false);
+    expect(JSON.stringify(familyPapers)).not.toMatch(/Søren/);
+    expect(ids.every((h) => h.status === 'uafklaret')).toBe(true);
+  });
+});

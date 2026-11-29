@@ -10,7 +10,7 @@ export interface OpenQuestion {
 }
 
 export const openQuestions: OpenQuestion[] = [
-  { id: 'q1', question: 'Er Sigurd fra Viby den samme som bibliotekaren født 1918?', context: 'Ingen dokumenteret Viby-forbindelse for bibliotekaren. 27 Viby-adressebøger 1920–1959 gav ingen Bjeld-post, men gennemgangen har huller (1933–34, 1935–36 og dele af 1949–58).', personIds: [P.sigurdViby, P.sigurd], citations: [cite('arkiv-2719910')] },
+  { id: 'q1', question: 'Er Sigurd fra Viby den samme som bibliotekaren født 1918?', context: 'Ingen dokumenteret Viby-forbindelse for bibliotekaren. 27 Viby-adressebøger 1920–1959 gav ingen Bjeld-post, men gennemgangen har huller (1933–34, 1935–36 og dele af 1949–58). Familiens egne papirer (breve og kalenderblade 1969–70) nævner en Sigurd, der får omtale i Biblioteksbladet – et spor, ikke et bevis for identiteten.', personIds: [P.sigurdViby, P.sigurd], citations: [cite('arkiv-2719910')] },
   { id: 'q2', question: 'Hvem er bibliotekarens eventuelle børn og øvrige efterkommere?', context: 'Ingen børn af Sigurd og Vibeke er verificeret. Der er ikke oprettet børn ud fra navnelighed.', personIds: [P.sigurd, P.vibeke], citations: [] },
   { id: 'q3', question: 'Hvem var Hans Peter Emil Hansens forældre?', context: 'Dødsindførslen 1917 nævner faderen som snedker Jens Hansen; fødselsindførslen 1853 har ikke fået en sikker transskription af forældrenes fulde navne.', personIds: [P.emil], citations: [cite('ra-svendborg-vorfrue-1853', 'side 43, nr. 29'), cite('ra-svendborg-vorfrue-1917', 'side 81')] },
   { id: 'q4', question: 'Hvem var Petrine Frederikke Christiansens forældre?', context: 'Fødslen 30. maj 1854 i Tebstrup kendes kun fra et kommunalt register.', personIds: [P.petrine], citations: [cite('svendborg-register-1903')] },
@@ -22,6 +22,7 @@ export const openQuestions: OpenQuestion[] = [
   { id: 'q10', question: 'Hvilken lærer Neisig var gift med Emilie?', context: 'Asger I. Neisig er kun en kandidat.', personIds: [P.emilie, P.neisig], citations: [cite('seminariebiografi', 'side 162')] },
   { id: 'q11', question: 'Hvem var Christian Jessen Juhl og Helene Kamilla Knudsens aner og øvrige børn?', context: 'Spor: “C. Juhl, murersvend” (Kolding Vejviser 1887) og “Christian Jensen Juhl” (handelsregister 1891). Jessen/Jensen er ikke normaliseret.', personIds: [P.christianJuhl, P.helene], citations: [cite('kolding-vejviser-1887'), cite('handelsregister-1891')] },
   { id: 'q12', question: 'Hvilke yderligere Ingwersen- og Hald-relationer kan kirkebogsverificeres?', context: 'Kun forældreparret til Vibeke er kirkebogsdokumenteret; resten bygger på trykte slægtshistorier.', personIds: [P.peter1887, P.johanneHald, P.vilhelm1861, P.andreasHald], citations: [cite('lorenzen-1942'), cite('glud')] },
+  { id: 'q13', question: 'Hvem skrev brevene og kalenderbladene 1969–70 i familiens egne papirer?', context: 'Brevene er underskrevet “Far”; kalenderbladet er skrevet af en forælder til en Sigurd. Det kan være Hilmar eller Inger. Håndskrifterne er ikke sammenlignet, og aflæsningen bygger på ét foto.', personIds: [P.hilmar, P.inger, P.sigurd], citations: [cite('privat-breve-1969-70')] },
 ];
 
 /** Personer i den afviste Juhl/Birch-gren. De indgår ikke i stamtræets graf. */

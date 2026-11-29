@@ -5,6 +5,7 @@ import { formatDate } from '../../lib/dates';
 import { getPerson } from '../../lib/graph';
 import { CitationItem } from '../common/Citations';
 import { Legend } from '../Legend';
+import { FamilyPapers } from './FamilyPapers';
 
 interface Props {
   anchor?: string;
@@ -47,6 +48,7 @@ export function Research({ anchor, onSelectPerson }: Props) {
           Åbne spørgsmål, afviste navneforvekslinger, arkivspor og negative fund fra den hidtidige undersøgelse. Arkivspor er ikke automatisk slægtsrelationer.
         </p>
         <nav className="toc" aria-label="Afsnit">
+          <a href="#familiepapirer">Familiens egne papirer</a>
           <a href="#aabne">Åbne spørgsmål</a>
           <a href="#afviste">Afviste navneforvekslinger</a>
           <a href="#rettelser">Rettelser</a>
@@ -55,6 +57,11 @@ export function Research({ anchor, onSelectPerson }: Props) {
           <a href="#kilder">Alle kilder</a>
         </nav>
       </header>
+
+      <section id="familiepapirer" className="research-section">
+        <h2>Familiens egne papirer</h2>
+        <FamilyPapers onSelectPerson={onSelectPerson} />
+      </section>
 
       <section id="aabne" className="research-section">
         <h2>Åbne spørgsmål</h2>

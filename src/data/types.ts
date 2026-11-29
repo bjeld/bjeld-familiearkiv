@@ -172,7 +172,8 @@ export type SourceKind =
   | 'militært register'
   | 'billede'
   | 'faglitteratur'
-  | 'navneopslag';
+  | 'navneopslag'
+  | 'privat familiearkiv';
 
 export interface Source {
   id: string;
