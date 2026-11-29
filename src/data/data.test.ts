@@ -75,14 +75,37 @@ describe('identiteter', () => {
 });
 
 describe('relationer', () => {
-  it('Jens Kristen Alfred har ikke Petrine som mor', () => {
-    const links = parentLinks(P.jens);
-    expect(links.map((l) => l.parentId)).toEqual([P.emil]);
-    expect(links[0].unionId).toBeUndefined();
+  it('Jens, Elna og Roma har begge forældre fra originale fødselsindførsler', () => {
+    for (const id of [P.jens, P.elna, P.roma]) {
+      const links = parentLinks(id);
+      expect(links.map((l) => l.parentId).sort()).toEqual([P.emil, P.petrine].sort());
+      expect(links.every((l) => l.status === 'kirkebog' && l.unionId === 'u-emil-petrine')).toBe(true);
+    }
   });
 
-  it('Roma har kun en dokumenteret far', () => {
-    expect(parentLinks(P.roma).map((l) => l.parentId)).toEqual([P.emil]);
+  it('Emil og Petrine har mindst syv dokumenterede børn i rigtig rækkefølge', () => {
+    const kids = parentChild.filter((l) => l.parentId === P.petrine).map((l) => l.childId);
+    expect(kids.sort()).toEqual([P.jens, P.elna, P.roma, P.hilmar, P.emilie, P.svend, P.rikard].sort());
+  });
+
+  it('Jens har Christian som hovedform og Kristen som variant, uden Bjeld', () => {
+    const j = personById.get(P.jens)!;
+    expect(j.name).toBe('Jens Christian Alfred Hansen');
+    expect(j.variants.map((v) => v.value)).toContain('Jens Kristen Alfred Hansen');
+    for (const id of [P.jens, P.elna, P.roma]) expect(personById.get(id)!.name).not.toMatch(/Bjeld/);
+  });
+
+  it('Elna og Roma er tvillinger, og Elna døde som spæd', () => {
+    const born = (id: string) => events.find((e) => e.type === 'fødsel' && e.personIds.includes(id))!;
+    expect(born(P.elna)).toBe(born(P.roma));
+    expect(lifespan(P.elna)).toBe('1882 – 1883');
+    expect(events.find((e) => e.id === 'ev-elna-doed')!.date).toMatchObject({ year: 1883, month: 1, day: 21 });
+  });
+
+  it('1939-registersporet er ikke knyttet til nogen person', () => {
+    const l = researchLeads.find((x) => x.id === 'lead-laegdsrulle')!;
+    expect(l.kind).toBe('registerspor');
+    expect(l.personIds).toHaveLength(0);
   });
 
   it('Emils to ægteskaber er særskilte familieenheder i rigtig rækkefølge', () => {
@@ -138,17 +161,18 @@ describe('datoer', () => {
   });
 
   it('aldersangivelser giver kun omtrentlige år', () => {
-    expect(birth(P.roma).date).toEqual({ precision: 'about', year: 1883, derivation: '10 år i 1893' });
+    expect(birth(P.roma).date).toEqual({ precision: 'exact', year: 1882, month: 11, day: 8 });
     expect(birth(P.helene).date.precision).toBe('about');
     expect(birth(P.helene).date.day).toBeUndefined();
-    expect(formatDate(birth(P.roma).date)).toBe('ca. 1883');
+    expect(formatDate({ precision: 'about', year: 1883, derivation: '10 år i 1893' })).toBe('ca. 1883');
   });
 
   it('“før”-datoer, årti og kun-år vises korrekt', () => {
     const petrineDeath = events.find((e) => e.id === 'ev-petrine-doed')!;
     expect(formatDate(petrineDeath.date)).toBe('før 22. februar 1917');
     expect(formatYear(petrineDeath.date)).toBe('før 1917');
-    expect(formatDate(birth(P.jens).date)).toBe('ca. 1870’erne');
+    expect(formatDate({ precision: 'about', year: 1870, decade: true })).toBe('ca. 1870’erne');
+    expect(formatDate(birth(P.jens).date)).toBe('13. november 1878');
     expect(lifespan(P.sigurd)).toBe('1918 – 1997');
     expect(lifespan(P.vibeke)).toBe('1918 – ?');
     expect(lifespan(P.andreasHald)).toBe('Livsdata ukendte');

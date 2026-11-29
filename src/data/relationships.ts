@@ -14,8 +14,8 @@ export const unions: Union[] = [
   { id: 'u-hilmar-inger', partners: [P.hilmar, P.inger], kind: 'ægteskab', status: 'kirkebog', citations: [holmens], marriageEventId: 'ev-hilmar-inger-vielse' },
   {
     id: 'u-emil-petrine', partners: [P.emil, P.petrine], kind: 'ægteskab', order: 1, orderFor: P.emil, status: 'kirkebog',
-    citations: [emilDoed, cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')],
-    note: 'Første ægteskab. Begge nævnt som forældre i børnenes fødselsindførsler; Petrine omtales som afdød første hustru i 1917. Vielsesdatoen er ikke fundet.',
+    citations: [emilDoed, cite('ra-svendborg-vorfrue-1878', 'side 30, nr. 80'), cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')],
+    note: 'Første ægteskab. Begge nævnt som forældre i mindst syv børns fødselsindførsler fra 1878 til 1890; Petrine omtales som afdød første hustru i 1917. Vielsesdatoen er ikke fundet.',
   },
   {
     id: 'u-emil-annasofie', partners: [P.emil, P.annaSofie], kind: 'ægteskab', order: 2, orderFor: P.emil, status: 'kirkebog',
@@ -71,9 +71,13 @@ export const parentChild: ParentChild[] = [
   pc('pc-petrine-svend', P.petrine, P.svend, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1888', 'side 283, nr. 28')], 'u-emil-petrine'),
   pc('pc-emil-rikard', P.emil, P.rikard, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1890', 'side 143, nr. 24')], 'u-emil-petrine'),
   pc('pc-petrine-rikard', P.petrine, P.rikard, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1890', 'side 143, nr. 24')], 'u-emil-petrine', 'Moderens efternavn skrevet Christiansen/Christensen.'),
-  // Jens og Roma: kun faderen er dokumenteret
-  pc('pc-emil-jens', P.emil, P.jens, 'far', 'kommunalt', [cite('svendborg-register-1893')], undefined, 'Udtrykkeligt angivet som søn af H. P. E. Hansen. Moderen er ikke dokumenteret.'),
-  pc('pc-emil-roma', P.emil, P.roma, 'far', 'kommunalt', [cite('svendborg-register-1893')], undefined, 'Angivet som datter af H. P. E. Hansen og hustru; hustruen er ikke navngivet og ikke særskilt verificeret.'),
+  // Jens, Elna og Roma: begge forældre i de originale fødselsindførsler
+  pc('pc-emil-jens', P.emil, P.jens, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1878', 'side 30, nr. 80'), cite('svendborg-register-1893', 'trykt side 163, PDF-side 8')], 'u-emil-petrine'),
+  pc('pc-petrine-jens', P.petrine, P.jens, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1878', 'side 30, nr. 80')], 'u-emil-petrine', 'Moderen angivet som 24 år.'),
+  pc('pc-emil-elna', P.emil, P.elna, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 80'), cite('ra-svendborg-vorfrue-1883-doede', 'side 103, nr. 5')], 'u-emil-petrine'),
+  pc('pc-petrine-elna', P.petrine, P.elna, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 80')], 'u-emil-petrine'),
+  pc('pc-emil-roma', P.emil, P.roma, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 81'), cite('svendborg-register-1893', 'trykt side 163, PDF-side 8')], 'u-emil-petrine'),
+  pc('pc-petrine-roma', P.petrine, P.roma, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 81')], 'u-emil-petrine', 'Moderen angivet som 28 år.'),
   // Inger
   pc('pc-christian-inger', P.christianJuhl, P.inger, 'far', 'kirkebog', [ingerFoedsel, cite('ra-holmens-1915', 'side 198, nr. 87')], 'u-christian-helene'),
   pc('pc-helene-inger', P.helene, P.inger, 'mor', 'kirkebog', [ingerFoedsel, cite('ra-holmens-1915', 'side 198, nr. 87')], 'u-christian-helene'),

@@ -14,6 +14,7 @@ interface Props {
 
 const LEAD_LABEL: Record<string, string> = {
   arkivspor: 'Arkivspor',
+  registerspor: 'Uafklaret registerspor',
   'negativt fund': 'Negativt fund',
   adgangsproblem: 'Adgangsproblem',
   'misvisende fund': 'Misvisende søgeresultat',
@@ -52,6 +53,7 @@ export function Research({ anchor, onSelectPerson }: Props) {
           <a href="#aabne">Åbne spørgsmål</a>
           <a href="#afviste">Afviste navneforvekslinger</a>
           <a href="#rettelser">Rettelser</a>
+          <a href="#registerspor">Uafklaret Sigurd-registerspor</a>
           <a href="#spor">Arkivspor og negative fund</a>
           <a href="#signatur">Signaturforklaring</a>
           <a href="#kilder">Alle kilder</a>
@@ -148,10 +150,23 @@ export function Research({ anchor, onSelectPerson }: Props) {
         </div>
       </section>
 
+      <section id="registerspor" className="research-section">
+        <h2>Uafklaret registerspor</h2>
+        <p className="muted">Navnetræffere uden fødselsdato, forældre eller adresse. De er ikke knyttet til nogen person i stamtræet og indgår ikke i slægtsrelationerne.</p>
+        {researchLeads.filter((l) => l.kind === 'registerspor').map((l) => (
+          <article key={l.id} id={l.id} className="lead lead--registerspor">
+            <span className="lead-kind">{LEAD_LABEL[l.kind]} · ikke knyttet til nogen person</span>
+            <h3>{l.title}</h3>
+            {l.body.map((b, i) => <p key={i}>{b}</p>)}
+            <ul className="citation-list">{l.citations.map((c, i) => <CitationItem key={i} citation={c} />)}</ul>
+          </article>
+        ))}
+      </section>
+
       <section id="spor" className="research-section">
         <h2>Arkivspor, negative fund og adgangsproblemer</h2>
         <div className="lead-grid">
-          {researchLeads.map((l) => (
+          {researchLeads.filter((l) => l.kind !== 'registerspor').map((l) => (
             <article key={l.id} id={l.id} className={`lead lead--${l.kind.replace(/\s/g, '-')}`}>
               <span className="lead-kind">{LEAD_LABEL[l.kind]}</span>
               <h3>{l.title}</h3>

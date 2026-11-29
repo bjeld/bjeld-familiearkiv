@@ -13,11 +13,11 @@ export const openQuestions: OpenQuestion[] = [
   { id: 'q1', question: 'Er Sigurd fra Viby den samme som bibliotekaren født 1918?', context: 'Ingen dokumenteret Viby-forbindelse for bibliotekaren. 27 Viby-adressebøger 1920–1959 gav ingen Bjeld-post, men gennemgangen har huller (1933–34, 1935–36 og dele af 1949–58). Familiens egne papirer (breve og kalenderblade 1969–70) nævner en Sigurd, der får omtale i Biblioteksbladet – et spor, ikke et bevis for identiteten.', personIds: [P.sigurdViby, P.sigurd], citations: [cite('arkiv-2719910')] },
   { id: 'q2', question: 'Hvem er bibliotekarens eventuelle børn og øvrige efterkommere?', context: 'Ingen børn af Sigurd og Vibeke er verificeret. Der er ikke oprettet børn ud fra navnelighed.', personIds: [P.sigurd, P.vibeke], citations: [] },
   { id: 'q3', question: 'Hvem var Hans Peter Emil Hansens forældre?', context: 'Dødsindførslen 1917 nævner faderen som snedker Jens Hansen; fødselsindførslen 1853 har ikke fået en sikker transskription af forældrenes fulde navne.', personIds: [P.emil], citations: [cite('ra-svendborg-vorfrue-1853', 'side 43, nr. 29'), cite('ra-svendborg-vorfrue-1917', 'side 81')] },
-  { id: 'q4', question: 'Hvem var Petrine Frederikke Christiansens forældre?', context: 'Fødslen 30. maj 1854 i Tebstrup kendes kun fra et kommunalt register.', personIds: [P.petrine], citations: [cite('svendborg-register-1903')] },
+  { id: 'q4', question: 'Hvem var Petrine Frederikke Christiansens forældre?', context: 'Fødslen 30. maj 1854 i Tebstrup kendes kun fra et kommunalt register. Undersøgelsen angiver forældrene som Christen Christensen og Karen Kirstine Hansen, men deres vielse er ikke identificeret i de undersøgte Ovsted-opslag 1846–1857, og de er ikke oprettet som personer.', personIds: [P.petrine], citations: [cite('svendborg-register-1903')] },
   { id: 'q5', question: 'Hvornår døde Petrine, og hvornår fandt Emils to vielser sted?', context: 'Petrine var død før 22. februar 1917. Ingen af vielsesdatoerne er fundet.', personIds: [P.petrine, P.emil, P.annaSofie], citations: [cite('ra-svendborg-vorfrue-1917', 'side 81')] },
   { id: 'q6', question: 'Hvem var Anna Sofie Christiansen?', context: 'Kun kendt som efterlevende hustru i 1917.', personIds: [P.annaSofie], citations: [cite('ra-svendborg-vorfrue-1917', 'side 81')] },
-  { id: 'q7', question: 'Hvem var Jens Kristen Alfreds mor?', context: 'Registeret 1893 angiver kun faderen H. P. E. Hansen.', personIds: [P.jens], citations: [cite('svendborg-register-1893')] },
-  { id: 'q8', question: 'Kan Roma og Jens verificeres i fødselskirkebøger?', context: 'Begge kendes kun fra indbyggerregisteret 1893.', personIds: [P.roma, P.jens], citations: [cite('svendborg-register-1893')] },
+  { id: 'q7', question: 'Hvad blev der af Jens Christian Alfred og Roma?', context: 'Begge er nu kirkebogsdokumenteret ved fødslen og kendes fra indbyggerregisteret 1893. Deres videre liv, eventuelle ægteskaber og død er ikke undersøgt.', personIds: [P.jens, P.roma], citations: [cite('svendborg-register-1893', 'trykt side 163, PDF-side 8')] },
+  { id: 'q8', question: 'Er børneflokken komplet?', context: 'Syv børn er dokumenteret i originale fødselsindførsler fra 1878 til 1890. Der er fire år mellem Jens Christian Alfred (1878) og tvillingerne (1882), og listen er ikke nødvendigvis komplet.', personIds: [P.emil, P.petrine], citations: [cite('ra-svendborg-vorfrue-1878', 'side 30, nr. 80'), cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 80–81')] },
   { id: 'q9', question: 'Hvad er navnebevisernes præcise datoer, og hvorfor valgte familien navnet Bjeld?', context: 'Hilmar og Emilie: 4. maj 1907. Rikard: foreløbigt 4. maj 1905. Svend: kræver kontrol. Svendborg Byfogeds navneforandringsmateriale er katalogiseret, men var ikke digitalt tilgængeligt – sporet er ikke fuldt undersøgt.', personIds: [P.hilmar, P.emilie, P.svend, P.rikard], citations: [cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')] },
   { id: 'q10', question: 'Hvilken lærer Neisig var gift med Emilie?', context: 'Asger I. Neisig er kun en kandidat.', personIds: [P.emilie, P.neisig], citations: [cite('seminariebiografi', 'side 162')] },
   { id: 'q11', question: 'Hvem var Christian Jessen Juhl og Helene Kamilla Knudsens aner og øvrige børn?', context: 'Spor: “C. Juhl, murersvend” (Kolding Vejviser 1887) og “Christian Jensen Juhl” (handelsregister 1891). Jessen/Jensen er ikke normaliseret.', personIds: [P.christianJuhl, P.helene], citations: [cite('kolding-vejviser-1887'), cite('handelsregister-1891')] },
@@ -107,10 +107,12 @@ export const corrections: Correction[] = [
   { id: 'cor-inger-dato', personId: P.inger, wrong: '7. oktober 1890', right: '19. oktober 1890', basis: 'Fejlaflæsning af fødselsdatoen rettet efter den originale fødselsindførsel.', citations: [cite('ra-kolding-nikolaj-1890', 'side 203, nr. 130')] },
   { id: 'cor-inger-mor', personId: P.helene, wrong: 'Mette Kamilla', right: 'Helene Kamilla', basis: 'Tidligere arbejdsaflæsning af moderens fornavn rettet efter den originale fødselsindførsel.', citations: [cite('ra-kolding-nikolaj-1890', 'side 203, nr. 130')] },
   { id: 'cor-emilie-aar', personId: P.emilie, wrong: '1886 (kommunalt register)', right: '22. december 1885', basis: 'Den originale kirkebog har forrang; dåben fandt sted 24. marts 1886.', citations: [cite('ra-svendborg-vorfrue-1885', 'side 257, nr. 71')] },
+  { id: 'cor-jens-foedsel', personId: P.jens, wrong: 'ca. 1870’erne; hovednavn Jens Kristen Alfred', right: '13. november 1878; hovednavn Jens Christian Alfred', basis: 'Den originale fødselsindførsel har forrang. Kristen bevares som kildebelagt variant fra registeret 1893.', citations: [cite('ra-svendborg-vorfrue-1878', 'side 30, nr. 80')] },
+  { id: 'cor-roma-foedsel', personId: P.roma, wrong: 'ca. 1883 (udledt af alder 10 år i 1893)', right: '8. november 1882', basis: 'Fundet i den originale fødselsindførsel sammen med tvillingesøsteren Elna.', citations: [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 81')] },
   { id: 'cor-solbakkevej', personId: P.sigurd, wrong: 'Solbakkevej 3', right: 'Solbakkevej 53', basis: 'OCR-fejlaflæsning rettet.', citations: [cite('ssa-1953-1954'), cite('ssa-1954-1955')] },
 ];
 
-export type LeadKind = 'arkivspor' | 'negativt fund' | 'adgangsproblem' | 'misvisende fund' | 'trukket tilbage';
+export type LeadKind = 'arkivspor' | 'registerspor' | 'negativt fund' | 'adgangsproblem' | 'misvisende fund' | 'trukket tilbage';
 
 export interface ResearchLead {
   id: string;
@@ -159,15 +161,16 @@ export const researchLeads: ResearchLead[] = [
   },
   {
     id: 'lead-laegdsrulle',
-    kind: 'arkivspor',
-    title: 'Lægdsrullespor – København 1939 L',
+    kind: 'registerspor',
+    title: '“Sigurd Bjeld” i landrulleregister 1939 L',
     body: [
-      'Registerpost “Sigurd Bjeld”, nummer L-5-1536.',
-      'Den tilhørende landrulle er identificeret som pakke 837, 1939 L, 5. lægd, nr. 1–1957, men materialet var kun tilbudt til læsesalsbestilling.',
-      'Registerposten alene dokumenterer ikke fødselsdato eller Viby-tilknytning.',
+      'En registerpost med navnet Sigurd Bjeld står i 1. Udskrivningskreds, Landrulle, Register til tilgangslister, 1. lægd, 1939 L. Henvisning L-5-1536, side 22, højre side øverst (billedserie 28997, opslag 23).',
+      'Posten har ingen fødselsdato, forældre eller Viby-adresse. Den knyttes derfor hverken til bibliotekaren (født 1918) eller til Sigurd fra Viby.',
+      'Selve tilgangsindførslen bag henvisningen er ikke læst. De undersøgte offentlige billedoversigter for tilgangslister stopper i 1921, selv om arkivseriernes samlede dateringer rækker længere frem.',
+      'Nummerets enkelte dele er endnu ikke sikkert fortolket. En tidligere notering knyttede henvisningen til København, 5. lægd (pakke 837, nr. 1–1957, kun til læsesalsbestilling); registeret selv angiver 1. lægd. Uoverensstemmelsen er ikke afklaret.',
     ],
-    personIds: [P.sigurd, P.sigurdViby],
-    citations: [cite('laegdsrulle-1939', 'L-5-1536')],
+    personIds: [],
+    citations: [cite('laegdsrulle-1939-original', 'side 22, højre side øverst'), cite('laegdsrulle-1939', 'L-5-1536')],
   },
   {
     id: 'lead-roeddinggade-1921',
@@ -209,7 +212,7 @@ export const researchLeads: ResearchLead[] = [
     title: 'Østjydsk Hjemstavn 1959 – et misvisende Viby-søgeresultat',
     body: [
       'Bindet indeholder både en artikel om Viby af Jens Juul og en separat tegning af Linå Kirke af Sigurd Bjeld (side 107).',
-      'At bidragene står i samme bind, dokumenterer ingen personlig Viby-forbindelse.',
+      'Bidragene er separate. At de står i samme bind, dokumenterer ingen personlig Viby-forbindelse.',
     ],
     personIds: [P.sigurd, P.sigurdViby],
     citations: [cite('oestjydsk-hjemstavn-1959', 'side 107')],
@@ -239,6 +242,36 @@ export const researchLeads: ResearchLead[] = [
     title: 'Svendborg Byfogeds navneforandringsmateriale',
     body: ['Materialet er katalogiseret, men var ikke digitalt tilgængeligt. Sporet er ikke fuldt undersøgt.'],
     personIds: [P.hilmar, P.emilie, P.svend, P.rikard],
+    citations: [],
+  },
+  {
+    id: 'lead-vielse-emil-petrine',
+    kind: 'negativt fund',
+    title: 'Emil og Petrines vielse – stadig ikke fundet',
+    body: [
+      'Yderligere gennemgang af Svendborg Vor Frue 1877–78 og dele af Ovsted 1877–79 gav ingen vielse.',
+      'Det første dokumenterede barn er født 13. november 1878.',
+    ],
+    personIds: [P.emil, P.petrine],
+    citations: [],
+  },
+  {
+    id: 'lead-petrines-foraeldre',
+    kind: 'negativt fund',
+    title: 'Vielsen mellem Christen Christensen og Karen Kirstine Hansen',
+    body: ['Ikke identificeret i de undersøgte Ovsted-opslag fra serien 1846–1857. Ingen nye relationer er oprettet.'],
+    personIds: [P.petrine],
+    citations: [],
+  },
+  {
+    id: 'lead-holme-tranbjerg-1953',
+    kind: 'negativt fund',
+    title: 'Holme-Tranbjergs adressebog 1953 – ingen Bjeld',
+    body: [
+      'Fuldtekstsøgning gav ingen Bjeld-træffere. Manglende OCR-træf beviser ikke fravær.',
+      'Adressebogen vedrører ikke Viby og tælles ikke som en undersøgt Viby-årgang.',
+    ],
+    personIds: [],
     citations: [],
   },
 ];

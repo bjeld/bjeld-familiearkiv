@@ -26,6 +26,13 @@ const pedersen = cite('pedersen-navnelov-2001');
 
 export const nameTimeline: NameTimelineEntry[] = [
   {
+    id: 'nt-aeldre-boern', kind: 'familie', date: { precision: 'between', year: 1878, toYear: 1882 },
+    title: 'Jens Christian Alfred og tvillingerne Elna og Roma fødes som Hansen',
+    body: 'De tre ældste dokumenterede børn er født med efternavnet Hansen. Der er ikke fundet dokumentation for, at nogen af dem senere fik navnet Bjeld. Elna døde som spæd i 1883.',
+    personIds: [P.jens, P.elna, P.roma], status: 'kirkebog',
+    citations: [svendborgFoedsel('side 30, nr. 80', 'ra-svendborg-vorfrue-1878'), svendborgFoedsel('side 226, nr. 80–81', 'ra-svendborg-vorfrue-1882')],
+  },
+  {
     id: 'nt-hilmar-1884', kind: 'familie', date: { precision: 'exact', year: 1884, month: 5, day: 1 },
     title: 'Hilmar fødes som Hilmar Hansen',
     body: 'Fødselsindførslen har fornavnene og faderens patronymiske efternavn Hansen – endnu ikke Bjeld.',
@@ -103,8 +110,9 @@ export interface NameBearer {
 /** Hvem i kandidatgrenen er dokumenteret med navnet Bjeld? */
 export const nameBearers: NameBearer[] = [
   { personId: P.emil, bjeld: 'Nej – døde som Hansen 1917', status: 'kirkebog', citations: [cite('ra-svendborg-vorfrue-1917', 'side 81')] },
-  { personId: P.jens, bjeld: 'Ikke dokumenteret', status: 'uafklaret', citations: [cite('svendborg-register-1893')] },
-  { personId: P.roma, bjeld: 'Ikke dokumenteret', status: 'uafklaret', citations: [cite('svendborg-register-1893')] },
+  { personId: P.jens, bjeld: 'Ikke dokumenteret', status: 'uafklaret', citations: [cite('ra-svendborg-vorfrue-1878', 'side 30, nr. 80'), cite('svendborg-register-1893', 'trykt side 163, PDF-side 8')] },
+  { personId: P.elna, bjeld: 'Nej – døde som Hansen 1883', status: 'kirkebog', citations: [cite('ra-svendborg-vorfrue-1883-doede', 'side 103, nr. 5')] },
+  { personId: P.roma, bjeld: 'Ikke dokumenteret', status: 'uafklaret', citations: [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 81'), cite('svendborg-register-1893', 'trykt side 163, PDF-side 8')] },
   { personId: P.hilmar, bjeld: 'Ja – navnebevis 4. maj 1907', status: 'kirkebog', citations: [cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')] },
   { personId: P.emilie, bjeld: 'Ja – navnebevis 4. maj 1907', status: 'kirkebog', citations: [cite('ra-svendborg-vorfrue-1885', 'side 257, nr. 71')] },
   { personId: P.svend, bjeld: 'Ja – senere tilføjet; dato kræver kontrol', status: 'kirkebog', citations: [cite('ra-svendborg-vorfrue-1888', 'side 283, nr. 28')] },
@@ -153,5 +161,5 @@ export const nameOpenQuestions: string[] = [
   'Står “Bjeld” på listen over godkendte navne fra 1902? Listen er ikke gennemgået.',
   'Er Rikards marginalnote 4. maj 1905 aflæst rigtigt, og hvorfor afviger den fra søskendenes 1907?',
   'Hvornår fik Svend navnet? Marginalnotens dato kræver kontrol.',
-  'Tog Jens Kristen Alfred og Roma også navnet Bjeld? Det er ikke dokumenteret.',
+  'Tog Jens Christian Alfred og Roma også navnet Bjeld? Det er ikke dokumenteret.',
 ];

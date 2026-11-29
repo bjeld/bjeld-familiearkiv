@@ -11,7 +11,7 @@ import { STATUS_ORDER } from './status';
 export const OVERVIEW_ROWS: string[][] = [
   [P.peterAeldre, P.alvilda],
   [P.annaSofie, P.emil, P.petrine, P.christianJuhl, P.helene, P.andreasHald, P.anneMalene, P.vilhelm1861, P.johanneLorenzen],
-  [P.jens, P.roma, P.emilie, P.neisig, P.svend, P.rikard, P.hilmar, P.inger, P.johanneHald, P.peter1887, P.charlotte, P.germine, P.heinrich, P.christianI, P.carlJohan, P.anna, P.carlaJohanne, P.johannes],
+  [P.jens, P.elna, P.roma, P.emilie, P.neisig, P.svend, P.rikard, P.hilmar, P.inger, P.johanneHald, P.peter1887, P.charlotte, P.germine, P.heinrich, P.christianI, P.carlJohan, P.anna, P.carlaJohanne, P.johannes],
   [P.sigurdViby, P.sigurd, P.vibeke, P.wilhelm1914, P.bodil, P.kirsten],
 ];
 

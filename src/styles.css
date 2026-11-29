@@ -633,3 +633,5 @@ td s { color: var(--ink-3); text-decoration-color: var(--st-afvist); }
 @media (prefers-reduced-motion: reduce) {
   .paper-region, .paper-item { transition: none; }
 }
+.lead--registerspor { border-style: dashed; border-color: var(--line-strong); }
+.lead--registerspor .lead-kind { color: var(--st-uafklaret); }
