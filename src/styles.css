@@ -204,9 +204,10 @@ button { font: inherit; color: inherit; }
 }
 .search input::placeholder { color: var(--ink-3); }
 .search-results {
-  position: absolute; right: 0; top: calc(100% + 6px); width: min(360px, 92vw); max-height: 60vh; overflow: auto; z-index: 50;
+  position: absolute; left: 0; top: calc(100% + 6px); width: min(360px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; z-index: 50;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); list-style: none; margin: 0; padding: 4px;
 }
+.search-results--right { left: auto; right: 0; }
 .search-result { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 7px; cursor: pointer; }
 .search-result.is-active { background: var(--surface-2); }
 .search-title { font-family: var(--serif); font-weight: 600; }

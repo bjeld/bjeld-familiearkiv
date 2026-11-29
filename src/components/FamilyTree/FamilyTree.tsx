@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { P } from '../../data/people';
-import { getPerson, visibleSet, type Filters } from '../../lib/graph';
+import { getPerson, ROOT_ID, visibleSet, type Filters } from '../../lib/graph';
 import { CARD_H, CARD_W, computeLayout, PAD } from '../../lib/layout';
 import { STATUS } from '../../lib/status';
 import { ARROW_DIR, findNeighbor } from '../../lib/spatialNav';
@@ -50,7 +50,12 @@ export function FamilyTree({ filters, selectedId, highlightIds, focusRequest, on
   useLayoutEffect(() => {
     if (initialised.current) return;
     initialised.current = true;
-    startView(false);
+    // Et direkte link til en person (#/overblik/<id>) centrerer på personen
+    const linked = selectedId && selectedId !== ROOT_ID ? layout.byId.get(selectedId) : undefined;
+    if (linked) centerOn(linked.x + linked.w / 2, linked.y + linked.h / 2, 0.8, false);
+    else startView(false);
+    // Kun ved første visning
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startView]);
 
   // Bevar orienteringen, når filtre ændrer layoutet

@@ -23,6 +23,7 @@ export function Search({ onPick, onQueryChange }: Props) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [alignRight, setAlignRight] = useState(false);
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -48,7 +49,17 @@ export function Search({ onPick, onQueryChange }: Props) {
     return [...ps, ...rej].slice(0, 12);
   }, [q]);
 
+  /** Lås listen til den side af feltet, hvor der er plads – så den ikke skæres af ved skærmkanten. */
+  const measure = () => {
+    const el = inputRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const listW = Math.min(360, window.innerWidth - 24);
+    setAlignRight(r.left + listW > window.innerWidth - 12);
+  };
+
   const update = (v: string) => {
+    measure();
     setQ(v);
     setOpen(true);
     setActive(0);
@@ -90,12 +101,12 @@ export function Search({ onPick, onQueryChange }: Props) {
         aria-activedescendant={showList && results[active] ? `${listId}-${results[active].key}` : undefined}
         value={q}
         onChange={(e) => update(e.target.value)}
-        onFocus={() => setOpen(true)}
+        onFocus={() => (measure(), setOpen(true))}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         onKeyDown={onKeyDown}
       />
       {showList && (
-        <ul id={listId} role="listbox" className="search-results" aria-label="Søgeresultater">
+        <ul id={listId} role="listbox" className={`search-results${alignRight ? ' search-results--right' : ''}`} aria-label="Søgeresultater">
           {results.length === 0 && <li className="search-empty" role="option" aria-selected="false" aria-disabled="true">Ingen personer matcher “{q}”</li>}
           {results.map((r, i) => (
             <li
