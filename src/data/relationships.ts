@@ -7,6 +7,17 @@ const viuf = cite('ra-viuf-1944', 'side 209, nr. 3');
 const holmens = cite('ra-holmens-1915', 'side 198, nr. 87');
 const emilDoed = cite('ra-svendborg-vorfrue-1917', 'side 81, nederste indførsel');
 const ingerFoedsel = cite('ra-kolding-nikolaj-1890', 'side 203, nr. 130');
+const emilFoedsel = cite('ra-svendborg-vorfrue-1853', 'side 43, nr. 29');
+const prebenFoedsel = cite('ra-svendborg-vorfrue-1868', 'side 32, nr. 57');
+const prebenVielse = cite('ra-svendborg-nikolaj-1893', 'side 175, nr. 5');
+const petrineFoedsel = cite('ra-ovsted-1854', 'side 72, nr. 14');
+const ejnarVielse = cite('ra-krogstrup-1922', 'side 134, nr. 4');
+const nyborg = {
+  ebba: cite('ra-nyborg-1894-foedte', 'side 174, nr. 44'),
+  ejnar: cite('ra-nyborg-1896', 'side 109, nr. 64'),
+  holger: cite('ra-nyborg-1898', 'side 38, nr. 59'),
+  ester: cite('ra-nyborg-1902', 'side 154, nr. 5'),
+};
 
 /** Hvert ægteskab/forældrepar er en særskilt familieenhed. */
 export const unions: Union[] = [
@@ -15,7 +26,7 @@ export const unions: Union[] = [
   {
     id: 'u-emil-petrine', partners: [P.emil, P.petrine], kind: 'ægteskab', order: 1, orderFor: P.emil, status: 'kirkebog',
     citations: [emilDoed, cite('ra-svendborg-vorfrue-1878', 'side 30, nr. 80'), cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')],
-    note: 'Første ægteskab. Begge nævnt som forældre i mindst syv børns fødselsindførsler fra 1878 til 1890; Petrine omtales som afdød første hustru i 1917. Vielsesdatoen er ikke fundet.',
+    note: 'Første ægteskab. Begge nævnt som forældre i mindst otte børns fødselsindførsler fra 1878 til 1890; Petrine omtales som afdød første hustru i 1917. Vielsesdatoen er ikke fundet.',
   },
   {
     id: 'u-emil-annasofie', partners: [P.emil, P.annaSofie], kind: 'ægteskab', order: 2, orderFor: P.emil, status: 'kirkebog',
@@ -26,6 +37,31 @@ export const unions: Union[] = [
     id: 'u-emilie-neisig', partners: [P.emilie, P.neisig], kind: 'ægteskab', status: 'fagbiografi',
     citations: [cite('seminariebiografi', 'side 162')],
     note: 'Gift med lærer Neisig i Nakskov. Ægtefællens fornavn er ikke bevist; Asger I. Neisig er kun en kandidat.',
+  },
+  {
+    id: 'u-benny-johannes', partners: [P.benny, P.johannesEmil], kind: 'ægteskab', status: 'kommunalt',
+    citations: [cite('svendborg-register-1903', 'PDF-side 16')],
+    note: 'Kun registerbelagt: Benny står som gift med Johannes Emil Hansen i indbyggerregisteret 1903. Vielsesindførslen er ikke fundet.',
+  },
+  {
+    id: 'u-jenspeter-andrine', partners: [P.jensPeter, P.andrine], kind: 'forældrepar', status: 'kirkebog',
+    citations: [emilFoedsel, prebenFoedsel],
+    note: 'Nævnt som forældre i sønnernes fødselsindførsler 1853 og 1868 og i Prebens vielse 1893. Vielsen er ikke fundet.',
+  },
+  {
+    id: 'u-christen-karen', partners: [P.christenC, P.karenKirstine], kind: 'forældrepar', status: 'kirkebog',
+    citations: [petrineFoedsel],
+    note: 'Nævnt som forældre i Petrines fødselsindførsel 1854. Vielsen er ikke identificeret i Ovsted 1846–1857.',
+  },
+  {
+    id: 'u-preben-cecilie', partners: [P.preben, P.cecilie], kind: 'ægteskab', status: 'kirkebog',
+    citations: [prebenVielse], marriageEventId: 'ev-preben-cecilie-vielse',
+    note: 'Viet 26. april 1893 i Svendborg Sankt Nikolaj. Vielsesdatoen gentages i alle fire børns fødselsindførsler i Nyborg.',
+  },
+  {
+    id: 'u-ejnar-marie', partners: [P.ejnar, P.marie], kind: 'ægteskab', status: 'kirkebog',
+    citations: [ejnarVielse], marriageEventId: 'ev-ejnar-marie-vielse',
+    note: 'Viet 31. december 1922 i Krogstrup Kirke. Ingen efterfølgende generation er medtaget.',
   },
   {
     id: 'u-christian-helene', partners: [P.christianJuhl, P.helene], kind: 'forældrepar', status: 'kirkebog',
@@ -78,6 +114,21 @@ export const parentChild: ParentChild[] = [
   pc('pc-petrine-elna', P.petrine, P.elna, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 80')], 'u-emil-petrine'),
   pc('pc-emil-roma', P.emil, P.roma, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 81'), cite('svendborg-register-1893', 'trykt side 163, PDF-side 8')], 'u-emil-petrine'),
   pc('pc-petrine-roma', P.petrine, P.roma, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 81')], 'u-emil-petrine', 'Moderen angivet som 28 år.'),
+  pc('pc-emil-benny', P.emil, P.benny, 'far', 'kirkebog', [cite('ra-svendborg-vorfrue-1880', 'side 196, nr. 3'), cite('svendborg-register-1893-del1', 'trykt side 141, PDF-side 167')], 'u-emil-petrine'),
+  pc('pc-petrine-benny', P.petrine, P.benny, 'mor', 'kirkebog', [cite('ra-svendborg-vorfrue-1880', 'side 196, nr. 3')], 'u-emil-petrine', 'Moderen angivet som 25 år.'),
+  // Emil og Preben: samme forældre i begge fødselsindførsler
+  pc('pc-jenspeter-emil', P.jensPeter, P.emil, 'far', 'kirkebog', [emilFoedsel, cite('ra-svendborg-vorfrue-1917', 'side 81')], 'u-jenspeter-andrine', 'Dødsbogen 1917 har den kortere form Jens Hansen.'),
+  pc('pc-andrine-emil', P.andrine, P.emil, 'mor', 'kirkebog', [emilFoedsel, cite('ra-svendborg-vorfrue-1917', 'side 81')], 'u-jenspeter-andrine'),
+  pc('pc-jenspeter-preben', P.jensPeter, P.preben, 'far', 'kirkebog', [prebenFoedsel, prebenVielse], 'u-jenspeter-andrine'),
+  pc('pc-andrine-preben', P.andrine, P.preben, 'mor', 'kirkebog', [prebenFoedsel, prebenVielse], 'u-jenspeter-andrine', 'Moderen angivet som 36 år.'),
+  // Petrine
+  pc('pc-christen-petrine', P.christenC, P.petrine, 'far', 'sandsynlig', [petrineFoedsel, cite('svendborg-register-1903')], 'u-christen-karen', 'Fødselsindførslen er kontrolleret. Identifikationen med fotografens hustru bygger på præcist navne-, dato- og stedmatch med indbyggerregisteret 1903; vielsen er ikke fundet.'),
+  pc('pc-karen-petrine', P.karenKirstine, P.petrine, 'mor', 'sandsynlig', [petrineFoedsel, cite('svendborg-register-1903')], 'u-christen-karen', 'Moderen angivet som 30 år. Samme identifikationsforbehold som for faderen.'),
+  // Prebens børn i Nyborg
+  ...(['ebba', 'ejnar', 'holger', 'ester'] as const).flatMap((k) => [
+    pc(`pc-preben-${k}`, P.preben, P[k], 'far', 'kirkebog', [nyborg[k]], 'u-preben-cecilie'),
+    pc(`pc-cecilie-${k}`, P.cecilie, P[k], 'mor', 'kirkebog', [nyborg[k]], 'u-preben-cecilie'),
+  ]),
   // Inger
   pc('pc-christian-inger', P.christianJuhl, P.inger, 'far', 'kirkebog', [ingerFoedsel, cite('ra-holmens-1915', 'side 198, nr. 87')], 'u-christian-helene'),
   pc('pc-helene-inger', P.helene, P.inger, 'mor', 'kirkebog', [ingerFoedsel, cite('ra-holmens-1915', 'side 198, nr. 87')], 'u-christian-helene'),

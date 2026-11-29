@@ -8,6 +8,22 @@ Siden udgives automatisk via GitHub Pages ved hvert push til `main`.
 
 **Forbehold:** Bibliotekaren og Sigurd Bjeld fra Viby ved Aarhus er ikke forbundet sikkert. De vises som to adskilte identiteter.
 
+## Sektioner
+
+Navigationen bruger hash-adresser (`#/visning/person-id`), så man kan linke direkte til en visning og en person.
+
+- **Overblik** (`#/overblik`) – zoombart stamtræ over hele kandidatgrenen med søgning og markering.
+- **Familie** (`#/familie`) – én person ad gangen med forældre, partnere og børn. Det er standardvisningen på mobil.
+- **Tidslinje** (`#/tidslinje`) – begivenheder i kronologisk rækkefølge, hver med sin dokumentationsstatus.
+- **Navnet Bjeld** (`#/navnet`) – vejen fra Hansen til Bjeld med navnebeviserne fra 1905–1907, hvem der bar navnet, den historiske baggrund og åbne spørgsmål. Familiens egne oplysninger holdes adskilt fra den generelle baggrund.
+- **Forskning og kilder** (`#/forskning`):
+  - *Familiens egne papirer* – foto af breve, en seddel og kalenderblade fra 1969–70 med klikbare felter og en foreløbig transskription. Fornavne på mulige nulevende personer er udeladt.
+  - *Åbne spørgsmål*, *Afviste navneforvekslinger* (fx Juhl/Birch) og *Rettelser* til tidligere data.
+  - *Uafklaret Sigurd-registerspor* – lægdsrulleposten fra 1939. Den vises adskilt og er ikke knyttet til nogen person.
+  - *Arkivspor og negative fund*, *Signaturforklaring* og *Alle kilder*.
+
+Klik på en person i en hvilken som helst visning for at åbne personpanelet med fakta, kilder og usikkerheder.
+
 ## Start
 
 ```bash
@@ -19,10 +35,20 @@ npm run build    # typekontrol + produktionsbuild i dist/
 
 ## Struktur
 
-- `src/data/` – genealogiske data, adskilt fra visningen: `people.ts`, `relationships.ts` (familieenheder, forælder–barn, identitetshypotese), `events.ts`, `sources.ts`, `portraits.ts`, `research-notes.ts`
-- `src/lib/` – forespørgsler (`graph.ts`), layout af overblikket (`layout.ts`), datoformat og statusser
-- `src/components/` – `FamilyTree` (zoombart overblik), `FamilyView`, `PersonPanel`, `Timeline`, `Research`
+- `src/data/` – genealogiske data, adskilt fra visningen:
+  - `people.ts`, `relationships.ts` (familieenheder, forælder–barn, identitetshypotese), `events.ts`, `sources.ts`, `portraits.ts`
+  - `research-notes.ts` (åbne spørgsmål, rettelser, spor og registerspor), `name-history.ts` (navnet Bjeld), `family-papers.ts` (transskription af familiens papirer)
+  - `data.test.ts` – tjekker blandt andet kildehenvisninger, datoer og at de to Sigurd'er holdes adskilt
+- `src/lib/` – forespørgsler (`graph.ts`), layout af overblikket (`layout.ts`), datoformat, statusser og tastaturnavigation
+- `src/components/` – `FamilyTree` (zoombart overblik), `FamilyView`, `PersonPanel`, `Timeline`, `NameHistory`, `Research` (inkl. `FamilyPapers`)
 - `public/portraits/` – de tre identificerede fotografier (kreditering i `portraits.ts`)
+- `public/documents/` – foto af familiens egne papirer
+
+## Principper
+
+- Hvert udsagn har sin egen dokumentationsstatus og kildehenvisning. Datoer opfindes ikke.
+- Nulevende personer oprettes ikke ud fra antagelser, og der vises ingen følsomme oplysninger om dem.
+- Kun identificerede historiske fotografier. Ingen AI-genererede portrætter.
 
 Alle data ligger lokalt. Kun kildelinks åbner eksterne sider.
 Fotografierne er gengivet med kreditering. Kontrollér arkivernes vilkår før enhver publicering.

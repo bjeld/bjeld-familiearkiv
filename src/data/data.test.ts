@@ -83,9 +83,9 @@ describe('relationer', () => {
     }
   });
 
-  it('Emil og Petrine har mindst syv dokumenterede børn i rigtig rækkefølge', () => {
+  it('Emil og Petrine har mindst otte dokumenterede børn', () => {
     const kids = parentChild.filter((l) => l.parentId === P.petrine).map((l) => l.childId);
-    expect(kids.sort()).toEqual([P.jens, P.elna, P.roma, P.hilmar, P.emilie, P.svend, P.rikard].sort());
+    expect(kids.sort()).toEqual([P.jens, P.benny, P.elna, P.roma, P.hilmar, P.emilie, P.svend, P.rikard].sort());
   });
 
   it('Jens har Christian som hovedform og Kristen som variant, uden Bjeld', () => {
@@ -128,8 +128,35 @@ describe('relationer', () => {
     expect(personById.get(P.neisig)!.fullName).not.toMatch(/Asger/);
   });
 
-  it('Hans Peter Emil Hansen har ingen indsatte forældre', () => {
-    expect(parentLinks(P.emil)).toHaveLength(0);
+  it('Emil og Preben er brødre med samme kirkebogsbelagte forældre', () => {
+    for (const id of [P.emil, P.preben]) {
+      const ls = parentLinks(id);
+      expect(ls.map((l) => l.parentId).sort()).toEqual([P.andrine, P.jensPeter].sort());
+      expect(ls.every((l) => l.status === 'kirkebog')).toBe(true);
+    }
+    expect(parentLinks(P.jensPeter)).toHaveLength(0);
+    expect(parentLinks(P.andrine)).toHaveLength(0);
+    expect(events.some((e) => e.type === 'fødsel' && e.personIds.includes(P.andrine) && e.date.precision === 'exact')).toBe(false);
+  });
+
+  it('Petrines forældre er kun sandsynlige, fordi identifikationen bygger på registermatch', () => {
+    const ls = parentLinks(P.petrine);
+    expect(ls.map((l) => l.parentId).sort()).toEqual([P.christenC, P.karenKirstine].sort());
+    expect(ls.every((l) => l.status === 'sandsynlig')).toBe(true);
+  });
+
+  it('Prebens sidegren har ingen senere generationer og ingen Bjeld-navne', () => {
+    const branch = [P.preben, P.cecilie, P.ebba, P.ejnar, P.marie, P.holger, P.ester];
+    for (const id of [P.ebba, P.ejnar, P.holger, P.ester, P.marie]) expect(parentChild.some((l) => l.parentId === id)).toBe(false);
+    for (const id of branch) expect(personById.get(id)!.name).not.toMatch(/Bjeld/);
+    expect(parentLinks(P.ejnar).map((l) => l.parentId).sort()).toEqual([P.cecilie, P.preben].sort());
+    expect(parentLinks(P.marie)).toHaveLength(0);
+  });
+
+  it('Benny har ingen Bjeld og hendes ægteskab er kun registerbelagt', () => {
+    expect(personById.get(P.benny)!.name).not.toMatch(/Bjeld/);
+    expect(unions.find((u) => u.id === 'u-benny-johannes')!.status).toBe('kommunalt');
+    expect(parentLinks(P.johannesEmil)).toHaveLength(0);
   });
 
   it('forælder–barn-relationer med familieenhed stemmer med enhedens partnere', () => {
@@ -252,7 +279,7 @@ describe('navnet Bjeld', async () => {
   });
 
   it('Jens og Roma er ikke angivet som bærere af navnet', () => {
-    for (const id of [P.jens, P.roma]) expect(nameBearers.find((b) => b.personId === id)!.bjeld).toBe('Ikke dokumenteret');
+    for (const id of [P.jens, P.benny, P.roma]) expect(nameBearers.find((b) => b.personId === id)!.bjeld).toBe('Ikke dokumenteret');
   });
 });
 
