@@ -24,6 +24,14 @@ Navigationen bruger hash-adresser (`#/visning/person-id`), så man kan linke dir
 
 Klik på en person i en hvilken som helst visning for at åbne personpanelet med fakta, kilder og usikkerheder.
 
+## Sidegrene
+
+Sidegrene kan skjules med knappen "Sidegrene" i overblikket.
+
+- **Hilmars søskende** – Emil og Petrines børn ud over Hilmar. Der er mindst otte originalbelagte børn, og listen er ikke erklæret komplet.
+- **Prebens sidegren** – fotograf Preben Jens Andreas Hansen (f. 1868), Emils bror. Begge brødres fødselsindførsler nævner de samme forældre: snedker Jens Peter Hansen og Andrine Hansine Knudsen. Preben blev gift i 1893 med Cecilie Emilie Elisabeth Clausen. Deres fire børn er født i Nyborg og kontrolleret i de originale kirkebøger: Ebba (1894, død som spæd), Ejnar (1896), Holger (1898) og Ester (1902). Ejnar blev gift i 1922 med Marie Frederikke Pedersen. Senere og muligvis nulevende generationer er bevidst ikke medtaget, og ingen i grenen har fået navnet Bjeld.
+- **Ingwersen-søskende** – Peter Margarth Ingwersens søskende efter trykt slægtshistorie. De er endnu ikke udfoldet.
+
 ## Start
 
 ```bash
