@@ -22,6 +22,7 @@
 
   --st-kirkebog: #2e6a4c;
   --st-kommunalt: #2b6670;
+  --st-folketaelling: #7a5a1e;
   --st-fagbiografi: #36568a;
   --st-vejviser: #5b5a8c;
   --st-trykt: #9a6416;
@@ -61,6 +62,7 @@
     --shadow-lg: 0 8px 30px rgb(0 0 0 / 0.5);
     --st-kirkebog: #6fbf93;
     --st-kommunalt: #6bb6c0;
+    --st-folketaelling: #d9b56a;
     --st-fagbiografi: #8eaee6;
     --st-vejviser: #a9a8e0;
     --st-trykt: #e0b062;
@@ -94,6 +96,7 @@
   --shadow-lg: 0 8px 30px rgb(0 0 0 / 0.5);
   --st-kirkebog: #6fbf93;
   --st-kommunalt: #6bb6c0;
+  --st-folketaelling: #d9b56a;
   --st-fagbiografi: #8eaee6;
   --st-vejviser: #a9a8e0;
   --st-trykt: #e0b062;
@@ -171,6 +174,7 @@ button { font: inherit; color: inherit; }
 }
 .status--kirkebog { --c: var(--st-kirkebog); }
 .status--kommunalt { --c: var(--st-kommunalt); }
+.status--folketaelling { --c: var(--st-folketaelling); }
 .status--fagbiografi { --c: var(--st-fagbiografi); }
 .status--vejviser { --c: var(--st-vejviser); }
 .status--trykt { --c: var(--st-trykt); }
@@ -277,6 +281,7 @@ button { font: inherit; color: inherit; }
 }
 .descent-marker.edge-status--kirkebog { border-color: var(--st-kirkebog); background: var(--st-kirkebog); }
 .descent-marker.edge-status--kommunalt { border-color: var(--st-kommunalt); background: var(--st-kommunalt); }
+.descent-marker.edge-status--folketaelling { border-color: var(--st-folketaelling); background: var(--st-folketaelling); }
 .descent-marker.edge-status--trykt { border-color: var(--st-trykt); border-style: dashed; }
 .descent-marker:hover { transform: scale(1.4); }
 .identity-label {
@@ -439,6 +444,7 @@ button { font: inherit; color: inherit; }
 .tl-dot { position: absolute; left: 1px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--c); }
 .tl-status--kirkebog { --c: var(--st-kirkebog); }
 .tl-status--kommunalt { --c: var(--st-kommunalt); }
+.tl-status--folketaelling { --c: var(--st-folketaelling); }
 .tl-status--fagbiografi { --c: var(--st-fagbiografi); }
 .tl-status--vejviser { --c: var(--st-vejviser); }
 .tl-status--trykt { --c: var(--st-trykt); }

@@ -10,7 +10,7 @@ export interface OpenQuestion {
 }
 
 export const openQuestions: OpenQuestion[] = [
-  { id: 'q1', question: 'Er Sigurd fra Viby den samme som bibliotekaren født 1918?', context: 'Ingen dokumenteret Viby-forbindelse for bibliotekaren. 27 Viby-adressebøger 1920–1959 gav ingen Bjeld-post, men gennemgangen har huller (1933–34, 1935–36 og dele af 1949–58). Familiens egne papirer (breve og kalenderblade 1969–70) nævner en Sigurd, der får omtale i Biblioteksbladet – et spor, ikke et bevis for identiteten.', personIds: [P.sigurdViby, P.sigurd], citations: [cite('arkiv-2719910')] },
+  { id: 'q1', question: 'Er Sigurd fra Viby den samme som bibliotekaren født 1918?', context: 'Ingen dokumenteret Viby-forbindelse for bibliotekaren. 27 Viby-adressebøger 1920–1959 gav ingen Bjeld-post, men gennemgangen har huller (1933–34, 1935–36 og dele af 1949–58). Bibliotekarens bopæle 1940–1964 er nu afgrænset til Fredericia, Nyborg, Svendborg, Silkeborg og igen Fredericia uden et kendt Viby-ophold. Familiens egne papirer (breve og kalenderblade 1969–70) nævner en Sigurd, der får omtale i Biblioteksbladet – et spor, ikke et bevis for identiteten.', personIds: [P.sigurdViby, P.sigurd], citations: [cite('arkiv-2719910'), cite('bibliotekarbiografi-1963', 'side 31'), cite('kraks-1964-fredericia')] },
   { id: 'q2', question: 'Hvem er bibliotekarens eventuelle børn og øvrige efterkommere?', context: 'Ingen børn af Sigurd og Vibeke er verificeret. Der er ikke oprettet børn ud fra navnelighed.', personIds: [P.sigurd, P.vibeke], citations: [] },
   { id: 'q3', question: 'Hvad ved vi om Emils forældre, Jens Peter Hansen og Andrine Hansine Knudsen?', context: 'Navnene er nu læst i Emils fødselsindførsel 1853 og bekræftet af broderen Prebens fødsel 1868 og vielse 1893. Deres egne fødsler, vielse og dødsfald er ikke fundet. Andrine er født omkring 1832; en registerkandidat med datoen 5. februar 1832 er ikke bekræftet. Jens Peter var i live 26. april 1893.', personIds: [P.jensPeter, P.andrine, P.emil], citations: [cite('ra-svendborg-vorfrue-1853', 'side 43, nr. 29'), cite('ra-svendborg-vorfrue-1868', 'side 32, nr. 57'), cite('ra-svendborg-nikolaj-1893', 'side 175, nr. 5')] },
   { id: 'q4', question: 'Kan Petrines forældre bekræftes yderligere?', context: 'Petrines fødsel 30. maj 1854 er fundet i Ovsted med forældrene gårdbruger Christen Christensen og Karen Kirstine Hansen i Tebstrup. Identifikationen med fotografens hustru bygger på et præcist match med indbyggerregisteret 1903; vielsen med Emil vil kunne bekræfte den. Forældrenes egen vielse er ikke fundet i Ovsted 1846–1857.', personIds: [P.petrine, P.christenC, P.karenKirstine], citations: [cite('ra-ovsted-1854', 'side 72, nr. 14'), cite('svendborg-register-1903')] },
@@ -20,10 +20,12 @@ export const openQuestions: OpenQuestion[] = [
   { id: 'q8', question: 'Er børneflokken komplet?', context: 'Otte børn er dokumenteret i originale fødselsindførsler fra 1878 til 1890: Jens Christian Alfred, Benny, tvillingerne Elna og Roma, Hilmar, Emilie, Svend og Rikard. Elnas fund viser, at indbyggerregistre alene ikke giver en komplet børneflok. Listen er ikke erklæret udtømmende.', personIds: [P.emil, P.petrine], citations: [cite('ra-svendborg-vorfrue-1878', 'side 30, nr. 80'), cite('ra-svendborg-vorfrue-1880', 'side 196, nr. 3'), cite('ra-svendborg-vorfrue-1882', 'side 226, nr. 80–81')] },
   { id: 'q9', question: 'Hvad er navnebevisernes præcise datoer, og hvorfor valgte familien navnet Bjeld?', context: 'Hilmar og Emilie: 4. maj 1907. Rikard: foreløbigt 4. maj 1905. Svend: kræver kontrol. Svendborg Byfogeds navneforandringsmateriale er katalogiseret, men var ikke digitalt tilgængeligt – sporet er ikke fuldt undersøgt.', personIds: [P.hilmar, P.emilie, P.svend, P.rikard], citations: [cite('ra-svendborg-vorfrue-1884', 'side 82, nr. 23')] },
   { id: 'q10', question: 'Hvilken lærer Neisig var gift med Emilie?', context: 'Asger I. Neisig (født 1892, lærer på Svingelsvej 24 i Nakskov 1923–24) er en styrket kandidat, men ingen kilde nævner Emilie som hans hustru. Næste mål er en husstand på Svingelsvej 24 eller parrets vielse.', personIds: [P.emilie, P.neisig], citations: [cite('seminariebiografi', 'side 162'), cite('lf-vejviser-1923', 'Nakskov, side 88'), cite('danske-byer-maribo', 'side 129')] },
-  { id: 'q11', question: 'Hvem var Christian Jessen Juhl og Helene Kamilla Knudsens aner og øvrige børn?', context: 'Spor: “C. Juhl, murersvend” (Kolding Vejviser 1887) og “Christian Jensen Juhl” (handelsregister 1891). Jessen/Jensen er ikke normaliseret.', personIds: [P.christianJuhl, P.helene], citations: [cite('kolding-vejviser-1887'), cite('handelsregister-1891')] },
+  { id: 'q11', question: 'Hvem var Christian Jessen Juhl, og hvor kommer navnet Juhl fra?', context: 'Folketællingen 1901 angiver født 7. juli 1862 i Skanderup Sogn og gift 1886, men hverken fødslen eller vielsen er fundet. Børnene Mariane (1887), Inger (1890) og Jørgen (1895) er originalbelagt, og Jensen/Jessen-formerne står i samtidige kilder for samme familie. Helenes fødsel i Føns 1860 er fundet, men moderens efternavn er endnu ikke tydet.', personIds: [P.christianJuhl, P.helene, P.marenMargrethe], citations: [cite('ft-1901-kolding'), cite('ra-foens-1860', 'kvindekøn nr. 6'), cite('kolding-vejviser-1887'), cite('handelsregister-1891')] },
   { id: 'q12', question: 'Hvilke yderligere Ingwersen- og Hald-relationer kan kirkebogsverificeres?', context: 'Kun forældreparret til Vibeke er kirkebogsdokumenteret; resten bygger på trykte slægtshistorier.', personIds: [P.peter1887, P.johanneHald, P.vilhelm1861, P.andreasHald], citations: [cite('lorenzen-1942'), cite('glud')] },
   { id: 'q13', question: 'Hvem skrev brevene og kalenderbladene 1969–70 i familiens egne papirer?', context: 'Brevene er underskrevet “Far”; kalenderbladet er skrevet af en forælder til en Sigurd. Det kan være Hilmar eller Inger. Håndskrifterne er ikke sammenlignet, og aflæsningen bygger på ét foto.', personIds: [P.hilmar, P.inger, P.sigurd], citations: [cite('privat-breve-1969-70')] },
-  { id: 'q14', question: 'Hvordan gik det Prebens børn videre?', context: 'Ebba, Ejnar, Holger og Ester er originalkontrolleret ved fødslen i Nyborg, og Ejnars vielse 1922 er fundet. Deres senere historiske liv er ikke undersøgt. Senere eller muligvis nulevende generationer medtages ikke.', personIds: [P.preben, P.ejnar, P.holger, P.ester], citations: [cite('gedcom-preben')] },
+  { id: 'q14', question: 'Hvordan gik det Prebens børn videre?', context: 'Ebba, Ejnar, Holger og Ester er originalkontrolleret ved fødslen i Nyborg, Ejnars vielse 1922 og Holgers vielse 1923 med Honoria Johanne Vedele Møller er fundet. Deres senere historiske liv er ikke undersøgt. Senere eller muligvis nulevende generationer medtages ikke.', personIds: [P.preben, P.ejnar, P.holger, P.ester], citations: [cite('gedcom-preben'), cite('ra-randers-morten-1923', 'side 70, nr. 54')] },
+  { id: 'q15', question: 'Hvornår blev Jørgen Christian Juhl og Elvira gift, og hvem var hun?', context: 'Elvira er belagt på Ryegnen i 1937 og som efterlevende hustru i 1958. Pigenavnet ser ud til at være Hansen, men læsningen er usikker. Vielsesdato, hendes fødsel og forældre samt parrets bopæl før 1937 er åbne. Sidegrenen giver ingen dokumenteret forbindelse til Viby ved Aarhus.', personIds: [P.jorgenJuhl, P.elvira], citations: [cite('ra-dover-1958', 'side 227, nr. 17'), cite('ry-lokalarkiv-b1644')] },
+  { id: 'q16', question: 'Hvad blev der af Mariane Magdalene Inger Juhl?', context: 'Hendes fødsel 1887 og plads i forældrenes husstand 1901 er originalbelagt. Senere liv, eventuel ægtefælle og børn er ikke fulgt.', personIds: [P.mariane], citations: [cite('ra-kolding-nikolaj-1887', 'side 254, nr. 44'), cite('ft-1901-kolding')] },
 ];
 
 /** Personer i den afviste Juhl/Birch-gren. De indgår ikke i stamtræets graf. */
@@ -113,6 +115,8 @@ export const corrections: Correction[] = [
   { id: 'cor-emil-foraeldre', personId: P.emil, wrong: 'Forældre ikke sikkert transskriberet (kun “snedker Jens Hansen”)', right: 'Snedkersvend Jens Peter Hansen og Andrine Hansine Knudsen', basis: 'Fødselsindførslen 1853 er genlæst, og navneparret genfindes i broderen Prebens fødsel 1868 og vielse 1893.', citations: [cite('ra-svendborg-vorfrue-1853', 'side 43, nr. 29'), cite('ra-svendborg-vorfrue-1868', 'side 32, nr. 57')] },
   { id: 'cor-petrine-foedsel', personId: P.petrine, wrong: 'Fødsel kun kendt fra kommunalt register; forældre uden registreret kilde', right: 'Fødselsindførsel i Ovsted 1854 med forældrene Christen Christensen og Karen Kirstine Hansen', basis: 'Original kirkebog fundet. Identifikationen bygger på præcist navne-, dato- og stedmatch.', citations: [cite('ra-ovsted-1854', 'side 72, nr. 14')] },
   { id: 'cor-ester-daab', personId: P.ester, wrong: 'Dåb 23. januar 1902 (privat slægtstræ)', right: 'Dåb 23. februar 1902', basis: 'Den originale dåbskolonne. Fødselsdatoen er uændret.', citations: [cite('ra-nyborg-1902', 'side 154, nr. 5')] },
+  { id: 'cor-inger-daab', personId: P.inger, wrong: 'Hjemmedøbt 23. november 1890', right: 'Døbt i kirken 23. november 1890', basis: 'Dåbskolonnen siger udtrykkeligt “I Kirken”. Fødselsdato og forældre er uændrede.', citations: [cite('ra-kolding-nikolaj-1890', 'side 203, nr. 130')] },
+  { id: 'cor-helene-foedsel', personId: P.helene, wrong: 'Kun omtrentligt fødselsår (ca. 1860)', right: '16. september 1860 i Føns', basis: 'Fødselsindførslen er fundet via folketællingen 1901, som har 6. september. Den samtidige kirkebog vægtes højest.', citations: [cite('ra-foens-1860', 'kvindekøn nr. 6'), cite('ft-1901-kolding')] },
   { id: 'cor-solbakkevej', personId: P.sigurd, wrong: 'Solbakkevej 3', right: 'Solbakkevej 53', basis: 'OCR-fejlaflæsning rettet.', citations: [cite('ssa-1953-1954'), cite('ssa-1954-1955')] },
 ];
 
@@ -302,9 +306,10 @@ export const researchLeads: ResearchLead[] = [
       '1893: Andrine Hansine Hansen, 62 år, gift med Jens Peder Hansen, Grubbemøllestræde 8. 1903: Andrine Hansine Hansen, født 5. februar 1832 i Svendborg, enke, Grubbemøllevej 10.',
       'Måske Emil og Prebens mor, Andrine Hansine Knudsen – familien boede på Grubbemøllestræde i 1868. Men identifikationen og datoen er ikke bekræftet ved hendes egen fødsel eller vielse, og alderen i 1893 passer ikke præcist med 1832.',
       'Enkestanden bruges ikke til at datere Jens Peter Hansens død, og ingen forældre er føjet til Andrine.',
+      'Ægtefællens post i 1893 er nu læst: Jens Peder Hansen, 67 år, snedker hos L. Lange & Co., samme adresse. Det styrker sporet. Datoen 5. februar 1832 er derimod ikke fundet i Svendborg Vor Frue eller Sankt Nikolaj omkring begyndelsen af 1832 og 1831 – en afgrænset navnegennemgang med læserisiko.',
     ],
     personIds: [P.andrine, P.jensPeter],
-    citations: [cite('svendborg-register-1893-del1', 'trykt side 133, PDF-side 159'), cite('svendborg-register-1903', 'PDF-side 10')],
+    citations: [cite('svendborg-register-1893-del1', 'trykt side 133, PDF-side 159'), cite('svendborg-register-1893', 'del 2, trykt side 164, PDF-side 9'), cite('svendborg-register-1903', 'PDF-side 10'), cite('ra-svendborg-vorfrue-1832', 'side 124–125 og 129–130'), cite('ra-svendborg-nikolaj-1832', 'side 70–71 og 73–74')],
   },
   {
     id: 'lead-gedcom-hpe-1875',
@@ -325,5 +330,93 @@ export const researchLeads: ResearchLead[] = [
     ],
     personIds: [P.preben, P.ebba, P.ejnar, P.holger, P.ester],
     citations: [cite('gedcom-preben')],
+  },
+  {
+    id: 'lead-juhl-vielse',
+    kind: 'negativt fund',
+    title: 'Christian Juhl og Helene Kamilla Knudsens vielse – ikke fundet i Kolding og Sønder Stenderup',
+    body: [
+      'Kolding Sankt Nikolaj, viede, er gennemgået i navnefelterne fra slutningen af 1882 til begyndelsen af 1888 (opslag 11–50). Sønder Stenderup er gennemgået for slutningen af 1884 til 1887. Intet sikkert par fundet.',
+      'Vielsesåret 1886 stammer kun fra folketællingen 1901. Det er afgrænsede negative gennemgange med læserisiko – ikke bevis for, at vielsen fandt sted andetsteds.',
+    ],
+    personIds: [P.christianJuhl, P.helene],
+    citations: [cite('ra-kolding-nikolaj-viede-1882', 'opslag 11–50, trykt side 8–47'), cite('ra-soender-stenderup-viede-1883', 'trykt side 168–170'), cite('ft-1901-kolding')],
+  },
+  {
+    id: 'lead-christian-skanderup',
+    kind: 'negativt fund',
+    title: 'Christian Jensen/Jessen Juhls fødsel – ikke fundet i Skanderup omkring 7. juli 1862',
+    body: [
+      'Skanderups mandkønssider omkring den oplyste dato er gennemgået uden en sikker indførsel.',
+      'Det er ikke en afkræftelse: datoen eller sognet i folketællingen kan være upræcist, navnet Juhl kan være kommet til senere, eller indførslen kan stå i en anden bog.',
+    ],
+    personIds: [P.christianJuhl],
+    citations: [cite('ft-1901-kolding')],
+  },
+  {
+    id: 'lead-ft-1901-afskrift',
+    kind: 'arkivspor',
+    title: 'Folketællingen 1901 – fra afskriftsspor til original',
+    body: [
+      'Husstanden blev først fundet som afskrift i Rigsarkivets Søg i Samlingerne. Den tidligere billedreference var forkert koblet; den rigtige original er billede 2755010 i billedserie 24006, og den er nu læst.',
+      'Søgningen gav også navnefæller (Christian Jessen Juhl med fødeår 1826 og Kristian Jessen Juhl med fødeår 1891), som ikke er Ingers far. En privat Juhl-navneliste gav heller ingen matchende forældre/datter-konstellation.',
+    ],
+    personIds: [P.christianJuhl, P.helene, P.inger],
+    citations: [cite('ra-soeg-juhl'), cite('ft-1901-kolding'), cite('juhl-navneliste')],
+  },
+  {
+    id: 'lead-adgang-2026',
+    kind: 'adgangsproblem',
+    title: 'Københavns Stadsarkiv, Link-Lives og ufuldstændige søgesvar',
+    body: [
+      'Københavns Stadsarkivs personsøgning returnerede 403, og Link-Lives returnerede 502. Rigsarkivets afskriftssøgning svarede, men med en intern fejlstatus, og kun de første 100 af 231 resultater for “Christian Juhl” blev hentet.',
+      'Hverken nulresultater eller antallet af viste resultater regnes derfor som udtømmende.',
+    ],
+    personIds: [P.christianJuhl, P.inger],
+    citations: [cite('ra-soeg-juhl')],
+  },
+  {
+    id: 'lead-ry-1930',
+    kind: 'negativt fund',
+    title: 'Jørgen og Elvira Juhl – ikke i Ry 1930, ikke indehaver af Flora 1940',
+    body: [
+      'Alle personskemaer for Ry og Ry Stationsby i folketællingen 1930 er gennemgået uden en Juhl-husstand. Det udelukker ikke andre dele af Dover Sogn eller et ophold andetsteds. En tidligere formulering om Ry allerede i 1920’erne er rettet.',
+      'Kraks fagregister 1940 har “Gartneriet Flora, H. Hansen” under Ry. Jørgen står ikke som indehaver; fortegnelsen kan ikke afgøre, om han var ansat eller bosat på egnen.',
+    ],
+    personIds: [P.jorgenJuhl, P.elvira],
+    citations: [cite('ft-1930-dover', 'billeder 16148989–16149022'), cite('kraks-1940-gartnere', 'side VII-3324')],
+  },
+  {
+    id: 'lead-ejner-juhl-larsen',
+    kind: 'registerspor',
+    title: 'Ejner/Ejnar Juhl Larsen – kaldt Jørgens bror, ikke indsat',
+    body: [
+      'Ry Lokalarkiv kalder bagermester Ejner Juhl Larsen i Silkeborg for Jørgens bror og oplyser, at han emigrerede til USA i 1955. Silkeborgs adressebog 1955–56 bekræfter bagermesteren på Aarhusvej 21, men ikke slægtskabet.',
+      'Efternavnet Larsen afviger fra den kendte Juhl-husstand, og han står ikke i husstanden 1901. Han indsættes ikke som søskende, før en original familie- eller fødselskilde forklarer relationen.',
+    ],
+    personIds: [P.jorgenJuhl],
+    citations: [cite('ry-lokalarkiv-b286'), cite('silkeborg-adressebog-1955')],
+  },
+  {
+    id: 'lead-honoria-foraeldre',
+    kind: 'negativt fund',
+    title: 'Honorias forældres vielse – Randers-henvisningen ikke bekræftet',
+    body: [
+      'Honorias fødselsindførsel har en kort Randers-note, foreløbigt læst som 4. juli 1899. Det er kun en henvisning, ikke en fundet vielse, og månedstallet skal kontrolleres.',
+      'Randers Sankt Morten er læst for januar–februar og slutningen af juni–begyndelsen af juli 1899 uden en sikker indførsel. Andre Randers-sogne og borgerlige vielser er ikke undersøgt. De private personsider for forældrene giver ingen selvstændige livsdatoer.',
+    ],
+    personIds: [P.honoria],
+    citations: [cite('ra-aarhus-vorfrue-1902', 'side 280, nr. 47'), cite('ra-randers-morten-viede-1899', 'side 25 og 43'), cite('gedcom-honoria')],
+  },
+  {
+    id: 'lead-vielse-benny',
+    kind: 'negativt fund',
+    title: 'Benny og Johannes Emil Hansens vielse – ikke fundet i de læste opslag',
+    body: [
+      'Svendborg Vor Frue er gennemgået i dele af 1899–1903 (billedserie 181437 og 181440) uden en sikker vielse. Tidligere år, dele af 1900–1901, senere 1903 og Sankt Nikolaj mangler.',
+      'De to gensidige registerposter i 1903 bevares som belæg for ægteskabet. Der er ikke opfundet en vielsesdato.',
+    ],
+    personIds: [P.benny, P.johannesEmil],
+    citations: [cite('svendborg-register-1903', 'PDF-side 16 og 44')],
   },
 ];

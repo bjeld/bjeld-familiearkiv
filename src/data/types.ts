@@ -9,6 +9,7 @@
 export type EvidenceStatus =
   | 'kirkebog' // Original kirkebog kontrolleret i undersøgelsen
   | 'kommunalt' // Kommunalt register
+  | 'folketaelling' // Original folketællingsliste kontrolleret
   | 'fagbiografi' // Samtidig fagbiografi eller årbog
   | 'vejviser' // Samtidig vejviser, adresse- eller telefonbog
   | 'trykt' // Trykt slægtshistorie

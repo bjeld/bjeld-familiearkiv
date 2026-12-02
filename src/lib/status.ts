@@ -13,6 +13,7 @@ export interface StatusMeta {
 export const STATUS: Record<EvidenceStatus, StatusMeta> = {
   kirkebog: { label: 'Original kirkebog kontrolleret i undersøgelsen', short: 'Kirkebog', code: 'KB', line: 'solid', description: 'Den originale kirkebogsindførsel er gennemgået i den tidligere undersøgelse.' },
   kommunalt: { label: 'Kommunalt register', short: 'Kommunalt register', code: 'KR', line: 'solid', description: 'Indbyggerregister, mandtal eller anden kommunal registrering.' },
+  folketaelling: { label: 'Original folketælling kontrolleret', short: 'Folketælling', code: 'FT', line: 'solid', description: 'Den originale folketællingsliste er læst. Datoer og fødesteder i folketællinger er selvangivne og vejer lavere end en samtidig kirkebog.' },
   fagbiografi: { label: 'Samtidig fagbiografi eller årbog', short: 'Fagbiografi/årbog', code: 'FB', line: 'solid', description: 'Stands- og fagbiografier, håndbøger, årbøger og skolemeddelelser fra samtiden.' },
   vejviser: { label: 'Samtidig vejviser, adresse- eller telefonbog', short: 'Vejviser', code: 'VV', line: 'solid', description: 'En registrering i en bogårgang – ikke nødvendigvis en eksakt indflytningsdato.' },
   trykt: { label: 'Trykt slægtshistorie', short: 'Trykt slægtshistorie', code: 'TS', line: 'dashed', description: 'Oplysningen bygger på en trykt stamtavle eller slægtsbog og er ikke kirkebogsverificeret.' },
@@ -22,4 +23,4 @@ export const STATUS: Record<EvidenceStatus, StatusMeta> = {
   afvist: { label: 'Afvist navneforveksling', short: 'Afvist', code: '≠', line: 'dotted', description: 'En navnefælle eller fejlaflæsning, der er påvist ikke at høre til familien.' },
 };
 
-export const STATUS_ORDER: EvidenceStatus[] = ['kirkebog', 'kommunalt', 'fagbiografi', 'vejviser', 'trykt', 'arkivkatalog', 'sandsynlig', 'uafklaret', 'afvist'];
+export const STATUS_ORDER: EvidenceStatus[] = ['kirkebog', 'kommunalt', 'folketaelling', 'fagbiografi', 'vejviser', 'trykt', 'arkivkatalog', 'sandsynlig', 'uafklaret', 'afvist'];

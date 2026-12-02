@@ -9,9 +9,9 @@ import { STATUS_ORDER } from './status';
  * Holdes adskilt fra de genealogiske data. Ægtefæller står ved siden af hinanden.
  */
 export const OVERVIEW_ROWS: string[][] = [
-  [P.jensPeter, P.andrine, P.christenC, P.karenKirstine, P.peterAeldre, P.alvilda],
+  [P.jensPeter, P.andrine, P.christenC, P.karenKirstine, P.jorgenKnudsen, P.marenMargrethe, P.peterAeldre, P.alvilda],
   [P.cecilie, P.preben, P.annaSofie, P.emil, P.petrine, P.christianJuhl, P.helene, P.andreasHald, P.anneMalene, P.vilhelm1861, P.johanneLorenzen],
-  [P.ebba, P.ejnar, P.marie, P.holger, P.ester, P.jens, P.benny, P.johannesEmil, P.elna, P.roma, P.emilie, P.neisig, P.svend, P.rikard, P.hilmar, P.inger, P.johanneHald, P.peter1887, P.charlotte, P.germine, P.heinrich, P.christianI, P.carlJohan, P.anna, P.carlaJohanne, P.johannes],
+  [P.ebba, P.ejnar, P.marie, P.holger, P.honoria, P.ester, P.jens, P.benny, P.johannesEmil, P.elna, P.roma, P.emilie, P.neisig, P.svend, P.rikard, P.hilmar, P.inger, P.mariane, P.jorgenJuhl, P.elvira, P.johanneHald, P.peter1887, P.charlotte, P.germine, P.heinrich, P.christianI, P.carlJohan, P.anna, P.carlaJohanne, P.johannes],
   [P.sigurdViby, P.sigurd, P.vibeke, P.wilhelm1914, P.bodil, P.kirsten],
 ];
 

@@ -12,6 +12,12 @@ const prebenFoedsel = cite('ra-svendborg-vorfrue-1868', 'side 32, nr. 57');
 const prebenVielse = cite('ra-svendborg-nikolaj-1893', 'side 175, nr. 5');
 const petrineFoedsel = cite('ra-ovsted-1854', 'side 72, nr. 14');
 const ejnarVielse = cite('ra-krogstrup-1922', 'side 134, nr. 4');
+const holgerVielse = cite('ra-randers-morten-1923', 'side 70, nr. 54');
+const marianeFoedsel = cite('ra-kolding-nikolaj-1887', 'side 254, nr. 44');
+const jorgenFoedsel = cite('ra-kolding-nikolaj-1895', 'side 99, nr. 104');
+const jorgenDoed = cite('ra-dover-1958', 'side 227, nr. 17');
+const eline = cite('ra-foens-1860', 'kvindekøn nr. 6');
+const ft1901 = cite('ft-1901-kolding');
 const nyborg = {
   ebba: cite('ra-nyborg-1894-foedte', 'side 174, nr. 44'),
   ejnar: cite('ra-nyborg-1896', 'side 109, nr. 64'),
@@ -64,9 +70,24 @@ export const unions: Union[] = [
     note: 'Viet 31. december 1922 i Krogstrup Kirke. Ingen efterfølgende generation er medtaget.',
   },
   {
+    id: 'u-holger-honoria', partners: [P.holger, P.honoria], kind: 'ægteskab', status: 'kirkebog',
+    citations: [holgerVielse], marriageEventId: 'ev-holger-honoria-vielse',
+    note: 'Viet 26. august 1923 i Randers Sankt Mortens Kirke. Ingen efterfølgende generation er medtaget.',
+  },
+  {
     id: 'u-christian-helene', partners: [P.christianJuhl, P.helene], kind: 'forældrepar', status: 'kirkebog',
-    citations: [ingerFoedsel],
-    note: 'Nævnt som forældre i datterens fødselsindførsel 1890. Vielsen er ikke fundet.',
+    citations: [ingerFoedsel, marianeFoedsel, jorgenFoedsel, ft1901],
+    note: 'Nævnt som forældre i alle tre børns fødselsindførsler 1887, 1890 og 1895 og som ægtepar i folketællingen 1901. Gift 1886 ifølge folketællingen, men vielsen er ikke fundet i Kolding Sankt Nikolaj 1882–1888 eller Sønder Stenderup 1884–1887.',
+  },
+  {
+    id: 'u-jorgenK-maren', partners: [P.jorgenKnudsen, P.marenMargrethe], kind: 'forældrepar', status: 'kirkebog',
+    citations: [eline],
+    note: 'Nævnt som forældre i Eline Camilla Knudsens fødselsindførsel i Føns 1860. Vielsen er ikke undersøgt.',
+  },
+  {
+    id: 'u-jorgen-elvira', partners: [P.jorgenJuhl, P.elvira], kind: 'ægteskab', status: 'kirkebog',
+    citations: [jorgenDoed, cite('ry-lokalarkiv-b286')],
+    note: 'Elvira står som efterlevende hustru i Jørgens dødsindførsel 1958. Vielsesdatoen er ikke fundet.',
   },
   {
     id: 'u-peter-johanne', partners: [P.peter1887, P.johanneHald], kind: 'ægteskab', status: 'kirkebog',
@@ -132,6 +153,14 @@ export const parentChild: ParentChild[] = [
   // Inger
   pc('pc-christian-inger', P.christianJuhl, P.inger, 'far', 'kirkebog', [ingerFoedsel, cite('ra-holmens-1915', 'side 198, nr. 87')], 'u-christian-helene'),
   pc('pc-helene-inger', P.helene, P.inger, 'mor', 'kirkebog', [ingerFoedsel, cite('ra-holmens-1915', 'side 198, nr. 87')], 'u-christian-helene'),
+  // Ingers søskende
+  pc('pc-christian-mariane', P.christianJuhl, P.mariane, 'far', 'kirkebog', [marianeFoedsel, ft1901], 'u-christian-helene', 'Faderen står som murer Kristian Jensen Juhl.'),
+  pc('pc-helene-mariane', P.helene, P.mariane, 'mor', 'kirkebog', [marianeFoedsel, ft1901], 'u-christian-helene', 'Moderen står som Eline Kamilla, født Knudsen, 26 år.'),
+  pc('pc-christian-jorgen', P.christianJuhl, P.jorgenJuhl, 'far', 'kirkebog', [jorgenFoedsel, jorgenDoed], 'u-christian-helene', 'Mejerisvend Christian Jensen Juhl i 1895; mejerimester i dødsindførslen 1958.'),
+  pc('pc-helene-jorgen', P.helene, P.jorgenJuhl, 'mor', 'kirkebog', [jorgenFoedsel, jorgenDoed], 'u-christian-helene', 'Helene Camilla Knudsen, 34 år (1895); Elene Camilla, født Knudsen (1958).'),
+  // Helene
+  pc('pc-jorgenK-helene', P.jorgenKnudsen, P.helene, 'far', 'sandsynlig', [eline, ft1901], 'u-jorgenK-maren', 'Fødselsindførslen er kontrolleret. Identifikationen med Ingers mor bygger på navn, år og Føns Sogn i folketællingen 1901; fødselsdagen afviger (16. mod 6. september).'),
+  pc('pc-maren-helene', P.marenMargrethe, P.helene, 'mor', 'sandsynlig', [eline, ft1901], 'u-jorgenK-maren', 'Samme identifikationsforbehold som for faderen.'),
   // Peter 1887
   pc('pc-vilhelm-peter', P.vilhelm1861, P.peter1887, 'far', 'trykt', [lorenzen78], 'u-vilhelm-johanne'),
   pc('pc-johanneL-peter', P.johanneLorenzen, P.peter1887, 'mor', 'trykt', [lorenzen78], 'u-vilhelm-johanne'),

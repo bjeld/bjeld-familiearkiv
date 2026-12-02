@@ -29,7 +29,8 @@ Klik på en person i en hvilken som helst visning for at åbne personpanelet med
 Sidegrene kan skjules med knappen "Sidegrene" i overblikket.
 
 - **Hilmars søskende** – Emil og Petrines børn ud over Hilmar. Der er mindst otte originalbelagte børn, og listen er ikke erklæret komplet.
-- **Prebens sidegren** – fotograf Preben Jens Andreas Hansen (f. 1868), Emils bror. Begge brødres fødselsindførsler nævner de samme forældre: snedker Jens Peter Hansen og Andrine Hansine Knudsen. Preben blev gift i 1893 med Cecilie Emilie Elisabeth Clausen. Deres fire børn er født i Nyborg og kontrolleret i de originale kirkebøger: Ebba (1894, død som spæd), Ejnar (1896), Holger (1898) og Ester (1902). Ejnar blev gift i 1922 med Marie Frederikke Pedersen. Senere og muligvis nulevende generationer er bevidst ikke medtaget, og ingen i grenen har fået navnet Bjeld.
+- **Prebens sidegren** – fotograf Preben Jens Andreas Hansen (f. 1868), Emils bror. Begge brødres fødselsindførsler nævner de samme forældre: snedker Jens Peter Hansen og Andrine Hansine Knudsen. Preben blev gift i 1893 med Cecilie Emilie Elisabeth Clausen. Deres fire børn er født i Nyborg og kontrolleret i de originale kirkebøger: Ebba (1894, død som spæd), Ejnar (1896), Holger (1898) og Ester (1902). Ejnar blev gift i 1922 med Marie Frederikke Pedersen, og Holger blev gift i 1923 i Randers med Honoria Johanne Vedele Møller. Senere og muligvis nulevende generationer er bevidst ikke medtaget, og ingen i grenen har fået navnet Bjeld.
+- **Ingers søskende** – Mariane Magdalene Inger Juhl (f. 1887) og Jørgen Christian Juhl (1895–1958). Begge er kontrolleret i Kolding Sankt Nikolajs originale fødselsindførsler og står sammen med Inger i forældrenes husstand i folketællingen 1901. Jørgen døde som gartner og sognefoged i Ry. Hans hustru Elvira står som efterlevende i dødsindførslen, men hendes pigenavn er usikkert. Ejner Juhl Larsen, som et lokalarkiv kalder Jørgens bror, er ikke indsat. Grenen giver ingen dokumenteret forbindelse til Viby.
 - **Ingwersen-søskende** – Peter Margarth Ingwersens søskende efter trykt slægtshistorie. De er endnu ikke udfoldet.
 
 ## Start
@@ -54,7 +55,7 @@ npm run build    # typekontrol + produktionsbuild i dist/
 
 ## Principper
 
-- Hvert udsagn har sin egen dokumentationsstatus og kildehenvisning. Datoer opfindes ikke.
+- Hvert udsagn har sin egen dokumentationsstatus og kildehenvisning. Datoer opfindes ikke. Folketællinger har deres egen status; en samtidig kirkebog vægtes højere end en selvangivet dato i en folketælling.
 - Nulevende personer oprettes ikke ud fra antagelser, og der vises ingen følsomme oplysninger om dem.
 - Kun identificerede historiske fotografier. Ingen AI-genererede portrætter.
 
