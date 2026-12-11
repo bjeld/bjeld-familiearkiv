@@ -713,6 +713,7 @@ export const people: Person[] = [
     occupations: [
       { value: 'Telegrafmedarbejder', status: 'fagbiografi', citations: [cite('pt-aarbog-1930', 'side 130')] },
       { value: 'Assistent ved Statstelegrafen (1925), overassistent (1934–1942), telegrafassistent (1947)', status: 'vejviser', citations: [cite('kraks-1925-person'), cite('kraks-1934-person'), cite('kraks-1942-gade'), cite('soelleroed-1947', 'side 137')] },
+      { value: 'Telegrafkontrollør (ved døden 1949)', status: 'trykt', citations: [cite('friis-doedsfald-1949', 'side 6')], note: 'Forkortet “Telegrafkontr.” i dødsfaldsfortegnelsen.' },
     ],
     residences: [
       { value: { place: 'Aarhus Plads 2, København', period: '1925–1930' }, status: 'vejviser', citations: [cite('kraks-1925-person')] },
@@ -721,11 +722,11 @@ export const people: Person[] = [
     ],
     uncertainties: [
       'Dødsdatoen bygger på Dødsregisteret med et entydigt fødselsdatomatch. Den fulde dødsattest er ikke læst.',
-      'Karen Bjeld er meget sandsynligt hans hustru, men ingen vielse eller kilde, der kalder dem ægtefæller, er fundet.',
+      'Karen Bjeld er hans hustru ifølge den samtidige dødsfaldsfortegnelse for 1949. Vielsen, vielsesdatoen og hendes pigenavn er ikke fundet.',
       'Leonid Bernatovicz Bjeld (gartner, f. 1923) og Oleg Bernatovicz (f. 1920) er knyttet til husstanden, men er ikke hans biologiske børn og er ikke oprettet. Se sporet i forskningsdelen.',
       'Marginalnotens navnebevisdato ser foreløbigt ud til at være 4. maj 1905, hvilket afviger fra Hilmars og Emilies 1907. Datoerne er ikke harmoniseret.',
     ],
-    summary: 'Født 1890 i Svendborg. Telegrafassistent i København og fra 1938 i Holte, hvor han boede på Rudegårds Allé 15 med tandtekniker Karen Bjeld. Død 15. februar 1949.',
+    summary: 'Født 1890 i Svendborg. Telegrafassistent i København og fra 1938 i Holte, hvor han boede på Rudegårds Allé 15 med sin hustru, tandtekniker Karen Bjeld. Død 15. februar 1949 som telegrafkontrollør.',
   },
   {
     ...base,
@@ -736,19 +737,22 @@ export const people: Person[] = [
     group: 'kandidatgren',
     sideBranch: true,
     epithet: 'tandtekniker',
-    occupations: [{ value: 'Tandtekniker (1930–1969)', status: 'vejviser', citations: [cite('kraks-1934-person'), cite('kraks-1942-gade'), cite('kraks-1950-person'), cite('kraks-1969-navne')] }],
+    occupations: [{ value: 'Tandtekniker (1930–1978)', status: 'vejviser', citations: [cite('kraks-1934-person'), cite('kraks-1942-gade'), cite('kraks-1950-person'), cite('kraks-1969-navne'), cite('kraks-husregistre-1968-1981')] }],
     residences: [
       { value: { place: 'Aarhus Plads 2, København', period: '1930' }, status: 'vejviser', citations: [cite('kraks-1925-person')] },
       { value: { place: 'Strandboulevarden 93, København', period: '1934–1936' }, status: 'vejviser', citations: [cite('kraks-1934-person'), cite('kraks-1936-person')] },
-      { value: { place: 'Rudegårds Allé 15, Holte', period: '1938–1969' }, status: 'vejviser', citations: [cite('kraks-1942-gade'), cite('kraks-1950-person'), cite('kraks-1952-person'), cite('kraks-1969-navne')], note: 'Fra 1950 alene på adressen.' },
+      { value: { place: 'Rudegårds Allé 15, Holte', period: '1938–1969' }, status: 'vejviser', citations: [cite('kraks-1942-gade'), cite('kraks-1950-person'), cite('kraks-1952-person'), cite('kraks-1968-navne'), cite('kraks-1969-navne')], note: 'Fra 1950 alene på adressen.' },
+      { value: { place: 'Høje Skodsborgvej 18, Skodsborg', period: '1968–1978' }, status: 'sandsynlig', citations: [cite('kraks-husregistre-1968-1981')], note: 'Tandtekniker (fru) Karen Bjeld. Det sjældne navn og samme erhverv gør identifikationen meget sandsynlig. Da navnebogen 1968–69 samtidig har hende på Rudegårds Allé, kan det være en ekstra bolig eller praksisadresse – ikke en sikkert dateret flytning.' },
     ],
     uncertainties: [
       'Pigenavn, fødsel og forældre er ukendte.',
-      'Hun deler adresse og telefon med Rikard fra 1930 til hans død og kaldes senere “fru”, men ægteskabet er ikke dokumenteret ved en vielse.',
+      'Hun er Rikards hustru ifølge Niels Friis’ dødsfaldsfortegnelse for 1949, men vielsen og vielsesdatoen er ikke fundet.',
+      'Dobbelt adresseføring 1968–69 (Rudegårds Allé og Høje Skodsborgvej) er en uafklaret kildekonflikt.',
+      'Hun kan ikke følges sikkert efter 1978. I 1980 står kun efternavnet Bjeld på Høje Skodsborgvej 18, og i 1981 hører telefonnummeret til en anden person.',
       'En søgning i Dødsregisteret 1950–2026 gav intet match – et negativt registerfund, ikke bevis for, at hun ikke døde i perioden.',
       'Om hun var mor til Leonid Bernatovicz Bjeld, er ikke belagt.',
     ],
-    summary: 'Tandtekniker, som deler adresse og telefon med Rikard Hansen Bjeld fra 1930 og bliver boende på Rudegårds Allé 15 i Holte efter hans død. Meget sandsynligt hans hustru.',
+    summary: 'Tandtekniker og hustru til Rikard Hansen Bjeld ifølge dødsfaldsfortegnelsen for 1949. Parret delte adresse fra 1930. Efter hans død boede hun på Rudegårds Allé 15 i Holte og kan følges som tandtekniker på Høje Skodsborgvej 18 i Skodsborg til 1978.',
   },
 
   // ── E. Ingers forældre ──────────────────────────────────────────

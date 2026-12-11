@@ -184,8 +184,11 @@ describe('relationer', () => {
     expect(unionsOf(P.agnete)).toHaveLength(0);
   });
 
-  it('Rikard og Karen: kun sandsynligt ægteskab, og Bernatovicz-drengene er ikke oprettet', () => {
-    expect(unions.find((u) => u.id === 'u-rikard-karen')!.status).toBe('sandsynlig');
+  it('Rikard og Karen: ægteskabet er trykt belagt uden opfundet vielse, og Bernatovicz-drengene er ikke oprettet', () => {
+    const u = unions.find((x) => x.id === 'u-rikard-karen')!;
+    expect(u).toMatchObject({ kind: 'ægteskab', status: 'trykt' });
+    expect(u.marriageEventId).toBeUndefined();
+    expect(u.citations.map((c) => c.sourceId)).toContain('friis-doedsfald-1949');
     expect(people.some((p) => /Bernatovicz|Leonid|Oleg/.test(p.name))).toBe(false);
     expect(parentChild.some((l) => l.parentId === P.rikard || l.parentId === P.karenBjeld)).toBe(false);
     expect(events.find((e) => e.type === 'død' && e.personIds.includes(P.rikard))!.date).toEqual({ precision: 'exact', year: 1949, month: 2, day: 15 });

@@ -100,9 +100,9 @@ export const unions: Union[] = [
     note: 'Gernine Sophie Wettergren var hans første hustru. Den anden hustru er ikke oprettet.',
   },
   {
-    id: 'u-rikard-karen', partners: [P.rikard, P.karenBjeld], kind: 'partner/ægtefælle', status: 'sandsynlig',
-    citations: [cite('kraks-1934-person'), cite('kraks-1942-gade'), cite('kraks-1950-person')],
-    note: 'Fælles adresse og telefon fra 1930 til Rikards død 1949; Karen bliver boende alene og kaldes senere “fru”. Ingen vielse eller kilde, der udtrykkeligt kalder dem ægtefæller, er fundet.',
+    id: 'u-rikard-karen', partners: [P.rikard, P.karenBjeld], kind: 'ægteskab', status: 'trykt',
+    citations: [cite('friis-doedsfald-1949', 'side 6'), cite('kraks-1934-person'), cite('kraks-1942-gade'), cite('kraks-1950-person')],
+    note: 'Niels Friis’ dødsfaldsfortegnelse for 1949 registrerer “Bjeld, R. H., Telegrafkontr., 15.2; H: Karen”, hvor H. betyder hustru. Parret delte adresse og telefon fra 1930. Vielse, vielsesdato og Karens pigenavn er ikke fundet.',
   },
   {
     id: 'u-jorgenK-maren', partners: [P.jorgenKnudsen, P.marenMargrethe], kind: 'forældrepar', status: 'kirkebog',
