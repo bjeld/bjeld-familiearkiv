@@ -16,6 +16,7 @@ Navigationen bruger hash-adresser (`#/visning/person-id`), så man kan linke dir
 - **Familie** (`#/familie`) – én person ad gangen med forældre, partnere og børn. Det er standardvisningen på mobil.
 - **Tidslinje** (`#/tidslinje`) – begivenheder i kronologisk rækkefølge, hver med sin dokumentationsstatus.
 - **Navnet Bjeld** (`#/navnet`) – vejen fra Hansen til Bjeld med navnebeviserne fra 1905–1907, hvem der bar navnet, den historiske baggrund og åbne spørgsmål. Familiens egne oplysninger holdes adskilt fra den generelle baggrund.
+- **Afspil** (knappen ▶ i toppen) – en filmisk fortælling med musik, der genereres automatisk fra arkivets data. Den følger Sigurds og Vibekes aner gennem fødsler, vielser, navneskift, erhverv og dødsfald i kronologisk rækkefølge, viser hver scenes dokumentationsstatus og bruger kun identificerede fotografier. Afviste og uafklarede oplysninger springes over, og efterkommere vises aldrig. Musikken komponeres live i browseren med Web Audio, så der indgår ingen lydfiler. Nye fund i data kommer automatisk med i filmen.
 - **Forskning og kilder** (`#/forskning`):
   - *Familiens egne papirer* – foto af breve, en seddel og kalenderblade fra 1969–70 med klikbare felter og en foreløbig transskription. Fornavne på mulige nulevende personer er udeladt.
   - *Åbne spørgsmål*, *Afviste navneforvekslinger* (fx Juhl/Birch) og *Rettelser* til tidligere data.

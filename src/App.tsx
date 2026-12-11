@@ -8,6 +8,7 @@ import { PersonPanel } from './components/PersonPanel/PersonPanel';
 import { RelationDialog, type RelationRef } from './components/RelationDialog';
 import { Research } from './components/Research/Research';
 import { Search } from './components/Search';
+import { StoryPlayer } from './components/StoryPlayer/StoryPlayer';
 import { FamilyTimeline } from './components/Timeline/Timeline';
 import { DEFAULT_FILTERS, ROOT_ID, type Filters } from './lib/graph';
 
@@ -71,6 +72,7 @@ export default function App() {
   const [relation, setRelation] = useState<RelationRef | null>(null);
   const [legendOpen, setLegendOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(readTheme);
+  const [storyOpen, setStoryOpen] = useState(false);
 
   useEffect(() => {
     if (theme === 'system') document.documentElement.removeAttribute('data-theme');
@@ -162,11 +164,11 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !relation && panelOpen && !(e.target as HTMLElement).closest('.search')) setPanelOpen(false);
+      if (e.key === 'Escape' && !storyOpen && !relation && panelOpen && !(e.target as HTMLElement).closest('.search')) setPanelOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [relation, panelOpen]);
+  }, [relation, panelOpen, storyOpen]);
 
   const themeLabel = theme === 'system' ? 'Tema: system' : theme === 'light' ? 'Tema: lyst' : 'Tema: mørkt';
 
@@ -197,6 +199,10 @@ export default function App() {
             onPick={(r) => (r.kind === 'afvist' ? openResearch(r.id) : selectFromAnywhere(r.id))}
             onQueryChange={route.view === 'overblik' ? setHighlight : undefined}
           />
+          <button type="button" className="btn play-btn" onClick={() => setStoryOpen(true)} aria-label="Afspil familiehistorien som film med musik">
+            <span aria-hidden="true">▶</span>
+            <span className="hide-sm"> Afspil</span>
+          </button>
           <button
             type="button"
             className="icon-btn theme-btn"
@@ -287,6 +293,7 @@ export default function App() {
         )}
       </div>
       <RelationDialog relation={relation} onClose={() => setRelation(null)} onSelectPerson={selectFromAnywhere} />
+      {storyOpen && <StoryPlayer onClose={() => setStoryOpen(false)} onSelectPerson={selectFromAnywhere} />}
     </div>
   );
 }

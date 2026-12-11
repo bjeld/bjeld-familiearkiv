@@ -642,3 +642,7 @@ td s { color: var(--ink-3); text-decoration-color: var(--st-afvist); }
 }
 .lead--registerspor { border-style: dashed; border-color: var(--line-strong); }
 .lead--registerspor .lead-kind { color: var(--st-uafklaret); }
+
+/* Afspil-knap til den filmiske fortælling */
+.play-btn { gap: 4px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); white-space: nowrap; }
+.play-btn:hover { filter: brightness(1.06); }
