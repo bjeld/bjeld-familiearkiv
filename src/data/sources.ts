@@ -174,6 +174,9 @@ export const sources: Source[] = [
   { id: 'arkiv-2719910', title: 'Arkiv.dk – samlepost for Viby-adressebøger', kind: 'arkivregistrering', url: 'https://arkiv.dk/vis/2719910' },
 
   // ── Rikard og Karen ─────────────────────────────────────────────
+  { id: 'kraks-1927-person', title: 'Kraks Vejviser 1927, personregister', kind: 'vejviser', repository: 'Kraks Vejviser', year: '1927' },
+  { id: 'kraks-1928-hus', title: 'Kraks Vejviser 1928, husregister', kind: 'vejviser', repository: 'Kraks Vejviser', year: '1928', note: 'Side 198: kun Ricard Bjeld på Aarhus Plads 2.' },
+  { id: 'kraks-1929-person', title: 'Kraks Vejviser 1929, personregister', kind: 'vejviser', repository: 'Kraks Vejviser', year: '1929', note: 'Side 51: tandtekniker Karen Bjeld og Ricard Bjeld på Aarhus Plads 2 med samme telefon. Originalsiden.' },
   { id: 'kraks-1925-person', title: 'Kraks Vejviser 1925, personregister', kind: 'vejviser', url: 'https://user-9y8ca5x.cld.bz/Kraks-Vejviser-1925-personregister/44', repository: 'Kraks Vejviser', year: '1925' },
   { id: 'kraks-1934-person', title: 'Kraks Vejviser 1934, personregister', kind: 'vejviser', url: 'https://cld.bz/k0RmJG/62/', repository: 'Kraks Vejviser', year: '1934' },
   { id: 'kraks-1936-person', title: 'Kraks Vejviser 1936, personregister', kind: 'vejviser', url: 'https://user-9y8ca5x.cld.bz/Kraks-Vejviser-1936-personregister/63/', repository: 'Kraks Vejviser', year: '1936' },

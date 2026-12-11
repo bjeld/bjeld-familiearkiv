@@ -716,7 +716,7 @@ export const people: Person[] = [
       { value: 'Telegrafkontrollør (ved døden 1949)', status: 'trykt', citations: [cite('friis-doedsfald-1949', 'side 6')], note: 'Forkortet “Telegrafkontr.” i dødsfaldsfortegnelsen.' },
     ],
     residences: [
-      { value: { place: 'Aarhus Plads 2, København', period: '1925–1930' }, status: 'vejviser', citations: [cite('kraks-1925-person')] },
+      { value: { place: 'Aarhus Plads 2, København', period: '1925–1930' }, status: 'vejviser', citations: [cite('kraks-1925-person'), cite('kraks-1927-person'), cite('kraks-1928-hus', 'side 198'), cite('kraks-1929-person', 'side 51')] },
       { value: { place: 'Strandboulevarden 93, København', period: '1934–1936' }, status: 'vejviser', citations: [cite('kraks-1934-person'), cite('kraks-1936-person')] },
       { value: { place: 'Rudegårds Allé 15, Holte', period: '1938–1947' }, status: 'vejviser', citations: [cite('soelleroed-1938'), cite('kraks-1941-person'), cite('kraks-1942-gade'), cite('soelleroed-1947', 'side 137')] },
     ],
@@ -739,7 +739,7 @@ export const people: Person[] = [
     epithet: 'tandtekniker',
     occupations: [{ value: 'Tandtekniker (1930–1978)', status: 'vejviser', citations: [cite('kraks-1934-person'), cite('kraks-1942-gade'), cite('kraks-1950-person'), cite('kraks-1969-navne'), cite('kraks-husregistre-1968-1981')] }],
     residences: [
-      { value: { place: 'Aarhus Plads 2, København', period: '1930' }, status: 'vejviser', citations: [cite('kraks-1925-person')] },
+      { value: { place: 'Aarhus Plads 2, København', period: '1929–1930' }, status: 'vejviser', citations: [cite('kraks-1929-person', 'side 51'), cite('kraks-1925-person')], note: 'Første fællesregistrering med Rikard er 1929. Husregisteret 1928 har kun Rikard på adressen.' },
       { value: { place: 'Strandboulevarden 93, København', period: '1934–1936' }, status: 'vejviser', citations: [cite('kraks-1934-person'), cite('kraks-1936-person')] },
       { value: { place: 'Rudegårds Allé 15, Holte', period: '1938–1969' }, status: 'vejviser', citations: [cite('kraks-1942-gade'), cite('kraks-1950-person'), cite('kraks-1952-person'), cite('kraks-1968-navne'), cite('kraks-1969-navne')], note: 'Fra 1950 alene på adressen.' },
       { value: { place: 'Høje Skodsborgvej 18, Skodsborg', period: '1968–1978' }, status: 'sandsynlig', citations: [cite('kraks-husregistre-1968-1981')], note: 'Tandtekniker (fru) Karen Bjeld. Det sjældne navn og samme erhverv gør identifikationen meget sandsynlig. Da navnebogen 1968–69 samtidig har hende på Rudegårds Allé, kan det være en ekstra bolig eller praksisadresse – ikke en sikkert dateret flytning.' },
@@ -747,12 +747,13 @@ export const people: Person[] = [
     uncertainties: [
       'Pigenavn, fødsel og forældre er ukendte.',
       'Hun er Rikards hustru ifølge Niels Friis’ dødsfaldsfortegnelse for 1949, men vielsen og vielsesdatoen er ikke fundet.',
+      'Hun ses første gang i 1929 sammen med Rikard. At hun mangler i husregisteret 1928, er et negativt vejviserfund – ikke bevis for, at hun ikke boede dér, og ikke en datering af vielsen.',
       'Dobbelt adresseføring 1968–69 (Rudegårds Allé og Høje Skodsborgvej) er en uafklaret kildekonflikt.',
       'Hun kan ikke følges sikkert efter 1978. I 1980 står kun efternavnet Bjeld på Høje Skodsborgvej 18, og i 1981 hører telefonnummeret til en anden person.',
       'En søgning i Dødsregisteret 1950–2026 gav intet match – et negativt registerfund, ikke bevis for, at hun ikke døde i perioden.',
       'Om hun var mor til Leonid Bernatovicz Bjeld, er ikke belagt.',
     ],
-    summary: 'Tandtekniker og hustru til Rikard Hansen Bjeld ifølge dødsfaldsfortegnelsen for 1949. Parret delte adresse fra 1930. Efter hans død boede hun på Rudegårds Allé 15 i Holte og kan følges som tandtekniker på Høje Skodsborgvej 18 i Skodsborg til 1978.',
+    summary: 'Tandtekniker og hustru til Rikard Hansen Bjeld ifølge dødsfaldsfortegnelsen for 1949. Parret delte adresse fra 1929. Efter hans død boede hun på Rudegårds Allé 15 i Holte og kan følges som tandtekniker på Høje Skodsborgvej 18 i Skodsborg til 1978.',
   },
 
   // ── E. Ingers forældre ──────────────────────────────────────────

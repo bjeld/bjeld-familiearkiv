@@ -102,7 +102,7 @@ export const unions: Union[] = [
   {
     id: 'u-rikard-karen', partners: [P.rikard, P.karenBjeld], kind: 'ægteskab', status: 'trykt',
     citations: [cite('friis-doedsfald-1949', 'side 6'), cite('kraks-1934-person'), cite('kraks-1942-gade'), cite('kraks-1950-person')],
-    note: 'Niels Friis’ dødsfaldsfortegnelse for 1949 registrerer “Bjeld, R. H., Telegrafkontr., 15.2; H: Karen”, hvor H. betyder hustru. Parret delte adresse og telefon fra 1930. Vielse, vielsesdato og Karens pigenavn er ikke fundet.',
+    note: 'Niels Friis’ dødsfaldsfortegnelse for 1949 registrerer “Bjeld, R. H., Telegrafkontr., 15.2; H: Karen”, hvor H. betyder hustru. Parret delte adresse og telefon fra 1929 (Kraks 1929; husregisteret 1928 har kun Rikard). Vielse, vielsesdato og Karens pigenavn er ikke fundet.',
   },
   {
     id: 'u-jorgenK-maren', partners: [P.jorgenKnudsen, P.marenMargrethe], kind: 'forældrepar', status: 'kirkebog',
