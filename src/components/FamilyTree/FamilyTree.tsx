@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { P } from '../../data/people';
 import { getPerson, ROOT_ID, visibleSet, type Filters } from '../../lib/graph';
-import { CARD_H, CARD_W, computeLayout, PAD } from '../../lib/layout';
+import { CARD_H, CARD_W, computeLayout, PAD, PLACEHOLDER_TEXT } from '../../lib/layout';
 import { STATUS } from '../../lib/status';
 import { ARROW_DIR, findNeighbor } from '../../lib/spatialNav';
 import type { RelationRef } from '../RelationDialog';
@@ -18,7 +18,7 @@ interface Props {
   onOpenRelation: (ref: RelationRef) => void;
 }
 
-const ROW_LABELS = ['Oldeforældre', 'Bedsteforældre', 'Forældre', 'Sigurd og Vibeke', 'Børn'];
+const ROW_LABELS = ['Tipoldeforældre', 'Oldeforældre', 'Bedsteforældre', 'Forældre', 'Sigurd og Vibeke', 'Børn'];
 
 export function FamilyTree({ filters, selectedId, highlightIds, focusRequest, onSelect, onOpenRelation }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -200,7 +200,7 @@ export function FamilyTree({ filters, selectedId, highlightIds, focusRequest, on
           {layout.nodes.map((n) =>
             n.kind === 'placeholder' ? (
               <div key={n.id} className="placeholder-node" style={{ transform: `translate(${n.x}px, ${n.y}px)`, width: n.w, height: n.h }}>
-                <span>Børn endnu ikke dokumenteret</span>
+                <span>{PLACEHOLDER_TEXT[n.id.replace('placeholder:', '')] ?? 'Børn endnu ikke dokumenteret'}</span>
               </div>
             ) : (
               <PersonCard

@@ -9,6 +9,7 @@ import {
   childGroups, citationsForPerson, eventsOf, getPerson, identityLinksFor, lifespan, parentLinks, partnerIn,
   portraitFor, siblings, unionsOf, vitalEvent,
 } from '../../lib/graph';
+import { emptyChildrenText } from '../../lib/layout';
 import { CitationItem, CitationList } from '../common/Citations';
 import { StatusBadge } from '../common/StatusBadge';
 import type { RelationRef } from '../RelationDialog';
@@ -267,7 +268,7 @@ export function PersonPanel({ personId, onClose, onSelectPerson, onShowFamily, o
             )}
 
             <h4>Børn</h4>
-            {groups.length === 0 && <p className="empty-children">Børn endnu ikke dokumenteret</p>}
+            {groups.length === 0 && <p className="empty-children">{emptyChildrenText(us.map((u) => u.id))}</p>}
             {groups.map((g) => (
               <div key={g.union?.id ?? 'single'} className="child-group">
                 <p className="child-group-head">
@@ -294,7 +295,7 @@ export function PersonPanel({ personId, onClose, onSelectPerson, onShowFamily, o
                     })}
                   </ul>
                 ) : (
-                  <p className="empty-children">Børn endnu ikke dokumenteret</p>
+                  <p className="empty-children">{emptyChildrenText(g.union ? [g.union.id] : [])}</p>
                 )}
               </div>
             ))}

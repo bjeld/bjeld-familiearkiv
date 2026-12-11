@@ -18,6 +18,11 @@ const jorgenFoedsel = cite('ra-kolding-nikolaj-1895', 'side 99, nr. 104');
 const jorgenDoed = cite('ra-dover-1958', 'side 227, nr. 17');
 const eline = cite('ra-foens-1860', 'kvindekøn nr. 6');
 const ft1901 = cite('ft-1901-kolding');
+const foensVielse = cite('ra-foens-viede-1886', 'side 158, nr. 4');
+const christianFoedsel = cite('ra-skanderup-1862', 'nr. 5');
+const jensFoedsel = cite('ra-soender-stenderup-1821', 'nr. 16');
+const agneteFoedsel = cite('ra-svendborg-vorfrue-1856', 'side 203, nr. 54');
+const dbl = cite('dbl-peter-ingwersen');
 const nyborg = {
   ebba: cite('ra-nyborg-1894-foedte', 'side 174, nr. 44'),
   ejnar: cite('ra-nyborg-1896', 'side 109, nr. 64'),
@@ -52,7 +57,7 @@ export const unions: Union[] = [
   {
     id: 'u-jenspeter-andrine', partners: [P.jensPeter, P.andrine], kind: 'forældrepar', status: 'kirkebog',
     citations: [emilFoedsel, prebenFoedsel],
-    note: 'Nævnt som forældre i sønnernes fødselsindførsler 1853 og 1868 og i Prebens vielse 1893. Vielsen er ikke fundet.',
+    note: 'Nævnt som forældre i børnenes fødselsindførsler 1853, 1856 og 1868 og i Prebens vielse 1893; samlet husstand i folketællingerne 1860–1880. Vielsen er ikke fundet i Svendborgs købstadssogne 1850–1853.',
   },
   {
     id: 'u-christen-karen', partners: [P.christenC, P.karenKirstine], kind: 'forældrepar', status: 'kirkebog',
@@ -76,8 +81,28 @@ export const unions: Union[] = [
   },
   {
     id: 'u-christian-helene', partners: [P.christianJuhl, P.helene], kind: 'forældrepar', status: 'kirkebog',
-    citations: [ingerFoedsel, marianeFoedsel, jorgenFoedsel, ft1901],
-    note: 'Nævnt som forældre i alle tre børns fødselsindførsler 1887, 1890 og 1895 og som ægtepar i folketællingen 1901. Gift 1886 ifølge folketællingen, men vielsen er ikke fundet i Kolding Sankt Nikolaj 1882–1888 eller Sønder Stenderup 1884–1887.',
+    citations: [foensVielse, ingerFoedsel, marianeFoedsel, jorgenFoedsel, ft1901], marriageEventId: 'ev-christian-helene-vielse',
+    note: 'Viet 10. juni 1886 i Føns Kirke. Nævnt som forældre i alle tre børns fødselsindførsler 1887, 1890 og 1895 og som ægtepar i folketællingen 1901.',
+  },
+  {
+    id: 'u-jensclausen-ingermagdalene', partners: [P.jensClausen, P.ingerMagdalene], kind: 'forældrepar', status: 'kirkebog',
+    citations: [christianFoedsel],
+    note: 'Nævnt som forældre i Christians fødselsindførsel 1862. Vielsen er ikke fundet; en privat dato 26. april 1845 står ikke i Skanderups vielsesrække.',
+  },
+  {
+    id: 'u-johannespeder-kjerstine', partners: [P.johannesPeder, P.kjerstine], kind: 'forældrepar', status: 'trykt',
+    citations: [dbl],
+    note: 'Forældre til Peter Margarth Ingwersen den ældre ifølge Dansk Biografisk Leksikon.',
+  },
+  {
+    id: 'u-marcussen-wettergren', partners: [P.marcussen1808, P.wettergren], kind: 'ægteskab', status: 'trykt',
+    citations: [dbl, cite('danske-laeger-1900', 'side 141')],
+    note: 'Gernine Sophie Wettergren var hans første hustru. Den anden hustru er ikke oprettet.',
+  },
+  {
+    id: 'u-rikard-karen', partners: [P.rikard, P.karenBjeld], kind: 'partner/ægtefælle', status: 'sandsynlig',
+    citations: [cite('kraks-1934-person'), cite('kraks-1942-gade'), cite('kraks-1950-person')],
+    note: 'Fælles adresse og telefon fra 1930 til Rikards død 1949; Karen bliver boende alene og kaldes senere “fru”. Ingen vielse eller kilde, der udtrykkeligt kalder dem ægtefæller, er fundet.',
   },
   {
     id: 'u-jorgenK-maren', partners: [P.jorgenKnudsen, P.marenMargrethe], kind: 'forældrepar', status: 'kirkebog',
@@ -95,7 +120,7 @@ export const unions: Union[] = [
     note: 'Forældreparret er dokumenteret gennem Vibekes originale vielse. Vielsesdatoen 5. oktober 1913 bygger på trykt slægtshistorie.',
   },
   { id: 'u-vilhelm-johanne', partners: [P.vilhelm1861, P.johanneLorenzen], kind: 'ægteskab', status: 'trykt', citations: [lorenzen35, lorenzen78], marriageEventId: 'ev-vilhelm-johanne-vielse' },
-  { id: 'u-peteraeldre-alvilda', partners: [P.peterAeldre, P.alvilda], kind: 'partner/ægtefælle', status: 'trykt', citations: [lorenzen35], note: 'Partner/ægtefælle ifølge den trykte slægtshistorie.' },
+  { id: 'u-peteraeldre-alvilda', partners: [P.peterAeldre, P.alvilda], kind: 'ægteskab', status: 'trykt', citations: [lorenzen35, dbl], marriageEventId: 'ev-peteraeldre-alvilda-vielse', note: 'Viet 28. september 1855 i Viuf ifølge Dansk Biografisk Leksikon. Vielsen er ikke kontrolleret i kirkebogen.' },
   { id: 'u-andreas-anne', partners: [P.andreasHald, P.anneMalene], kind: 'forældrepar', status: 'trykt', citations: [lorenzen78, cite('glud', 'side 38')] },
 ];
 
@@ -159,8 +184,20 @@ export const parentChild: ParentChild[] = [
   pc('pc-christian-jorgen', P.christianJuhl, P.jorgenJuhl, 'far', 'kirkebog', [jorgenFoedsel, jorgenDoed], 'u-christian-helene', 'Mejerisvend Christian Jensen Juhl i 1895; mejerimester i dødsindførslen 1958.'),
   pc('pc-helene-jorgen', P.helene, P.jorgenJuhl, 'mor', 'kirkebog', [jorgenFoedsel, jorgenDoed], 'u-christian-helene', 'Helene Camilla Knudsen, 34 år (1895); Elene Camilla, født Knudsen (1958).'),
   // Helene
-  pc('pc-jorgenK-helene', P.jorgenKnudsen, P.helene, 'far', 'sandsynlig', [eline, ft1901], 'u-jorgenK-maren', 'Fødselsindførslen er kontrolleret. Identifikationen med Ingers mor bygger på navn, år og Føns Sogn i folketællingen 1901; fødselsdagen afviger (16. mod 6. september).'),
-  pc('pc-maren-helene', P.marenMargrethe, P.helene, 'mor', 'sandsynlig', [eline, ft1901], 'u-jorgenK-maren', 'Samme identifikationsforbehold som for faderen.'),
+  pc('pc-jorgenK-helene', P.jorgenKnudsen, P.helene, 'far', 'kirkebog', [eline, foensVielse, ft1901], 'u-jorgenK-maren', 'Fødselsindførslen 1860 nævner forældrene. Vielsen i Føns 1886 binder bruden Eline Camilla Knudsen af Fønsskov, 25¾ år, til Christian Jensen Juhl, og Jørgen Knudsen af Fønsskov er forlover. Forloverfeltet kalder ham ikke udtrykkeligt far.'),
+  pc('pc-maren-helene', P.marenMargrethe, P.helene, 'mor', 'kirkebog', [eline, foensVielse], 'u-jorgenK-maren', 'Samme identifikation som for faderen. Moderens efternavn er ikke tydet.'),
+  // Christian og hans far
+  pc('pc-jensclausen-christian', P.jensClausen, P.christianJuhl, 'far', 'kirkebog', [christianFoedsel, ft1901], 'u-jensclausen-ingermagdalene', 'Fuldt navn, fødselsdato og sogn svarer nøjagtigt til folketællingen 1901.'),
+  pc('pc-ingermagdalene-christian', P.ingerMagdalene, P.christianJuhl, 'mor', 'kirkebog', [christianFoedsel], 'u-jensclausen-ingermagdalene'),
+  pc('pc-gunder-jensclausen', P.gunder, P.jensClausen, 'mor', 'kirkebog', [jensFoedsel], undefined, 'Uægte søn. Claus Juhl fra Varmark er angivet som udlagt far og er ikke oprettet som biologisk far.'),
+  // Emils søster
+  pc('pc-jenspeter-agnete', P.jensPeter, P.agnete, 'far', 'kirkebog', [agneteFoedsel, cite('ft-1860-svendborg')], 'u-jenspeter-andrine'),
+  pc('pc-andrine-agnete', P.andrine, P.agnete, 'mor', 'kirkebog', [agneteFoedsel, cite('ft-1860-svendborg')], 'u-jenspeter-andrine'),
+  // Ingwersen og Marcussen
+  pc('pc-johannespeder-peteraeldre', P.johannesPeder, P.peterAeldre, 'far', 'trykt', [dbl], 'u-johannespeder-kjerstine'),
+  pc('pc-kjerstine-peteraeldre', P.kjerstine, P.peterAeldre, 'mor', 'trykt', [dbl], 'u-johannespeder-kjerstine'),
+  pc('pc-marcussen-alvilda', P.marcussen1808, P.alvilda, 'far', 'trykt', [dbl], 'u-marcussen-wettergren'),
+  pc('pc-wettergren-alvilda', P.wettergren, P.alvilda, 'mor', 'trykt', [dbl], 'u-marcussen-wettergren'),
   // Peter 1887
   pc('pc-vilhelm-peter', P.vilhelm1861, P.peter1887, 'far', 'trykt', [lorenzen78], 'u-vilhelm-johanne'),
   pc('pc-johanneL-peter', P.johanneLorenzen, P.peter1887, 'mor', 'trykt', [lorenzen78], 'u-vilhelm-johanne'),

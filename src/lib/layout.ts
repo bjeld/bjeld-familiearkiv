@@ -9,14 +9,24 @@ import { STATUS_ORDER } from './status';
  * Holdes adskilt fra de genealogiske data. Ægtefæller står ved siden af hinanden.
  */
 export const OVERVIEW_ROWS: string[][] = [
-  [P.jensPeter, P.andrine, P.christenC, P.karenKirstine, P.jorgenKnudsen, P.marenMargrethe, P.peterAeldre, P.alvilda],
-  [P.cecilie, P.preben, P.annaSofie, P.emil, P.petrine, P.christianJuhl, P.helene, P.andreasHald, P.anneMalene, P.vilhelm1861, P.johanneLorenzen],
-  [P.ebba, P.ejnar, P.marie, P.holger, P.honoria, P.ester, P.jens, P.benny, P.johannesEmil, P.elna, P.roma, P.emilie, P.neisig, P.svend, P.rikard, P.hilmar, P.inger, P.mariane, P.jorgenJuhl, P.elvira, P.johanneHald, P.peter1887, P.charlotte, P.germine, P.heinrich, P.christianI, P.carlJohan, P.anna, P.carlaJohanne, P.johannes],
+  [P.gunder, P.johannesPeder, P.kjerstine, P.marcussen1808, P.wettergren],
+  [P.jensPeter, P.andrine, P.christenC, P.karenKirstine, P.jensClausen, P.ingerMagdalene, P.jorgenKnudsen, P.marenMargrethe, P.peterAeldre, P.alvilda],
+  [P.cecilie, P.preben, P.agnete, P.annaSofie, P.emil, P.petrine, P.christianJuhl, P.helene, P.andreasHald, P.anneMalene, P.vilhelm1861, P.johanneLorenzen],
+  [P.ebba, P.ejnar, P.marie, P.holger, P.honoria, P.ester, P.jens, P.benny, P.johannesEmil, P.elna, P.roma, P.emilie, P.neisig, P.svend, P.karenBjeld, P.rikard, P.hilmar, P.inger, P.mariane, P.jorgenJuhl, P.elvira, P.johanneHald, P.peter1887, P.charlotte, P.germine, P.heinrich, P.christianI, P.carlJohan, P.anna, P.carlaJohanne, P.johannes],
   [P.sigurdViby, P.sigurd, P.vibeke, P.wilhelm1914, P.bodil, P.kirsten],
 ];
 
 /** Familieenheder, der får en synlig "Børn endnu ikke dokumenteret"-plads i overblikket. */
 export const PLACEHOLDER_UNIONS = ['u-sigurd-vibeke'];
+
+/** Tekst i pladsholderen, hvis den afviger fra "Børn endnu ikke dokumenteret". */
+export const PLACEHOLDER_TEXT: Record<string, string> = {
+  'u-sigurd-vibeke': 'Efterkommere vises ikke – de kan være nulevende',
+};
+
+/** Teksten, der vises, når en familieenhed ingen oprettede børn har. */
+export const emptyChildrenText = (unionIds: string[] = []) =>
+  unionIds.map((id) => PLACEHOLDER_TEXT[id]).find(Boolean) ?? 'Børn endnu ikke dokumenteret';
 
 export const CARD_W = 172;
 export const CARD_H = 210;

@@ -3,6 +3,7 @@ import { events } from '../../data/events';
 import { P } from '../../data/people';
 import { formatDate } from '../../lib/dates';
 import { childGroups, getPerson, identityLinksFor, parentLinks, partnerIn, siblings, unionsOf, weakest } from '../../lib/graph';
+import { emptyChildrenText } from '../../lib/layout';
 import { ARROW_DIR, findNeighbor } from '../../lib/spatialNav';
 import { PersonCard } from '../FamilyTree/PersonCard';
 import { StatusBadge } from '../common/StatusBadge';
@@ -173,7 +174,7 @@ export function FamilyView({ focusId, selectedId, onFocus, onOpenPanel, onOpenRe
                           ))}
                         </div>
                       ) : (
-                        <p className="empty-children">Børn endnu ikke dokumenteret</p>
+                        <p className="empty-children">{emptyChildrenText([u.id])}</p>
                       )}
                     </div>
                   </article>

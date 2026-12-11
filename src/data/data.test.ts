@@ -8,7 +8,7 @@ import { sourceById, sources } from './sources';
 import type { Citation } from './types';
 import { childGroups, DEFAULT_FILTERS, lifespan, parentLinks, unionsOf, visibleSet } from '../lib/graph';
 import { formatDate, formatYear } from '../lib/dates';
-import { computeLayout } from '../lib/layout';
+import { computeLayout, emptyChildrenText } from '../lib/layout';
 
 const allCitations = (): Citation[] => [
   ...events.flatMap((e) => e.citations),
@@ -45,7 +45,9 @@ describe('identiteter', () => {
     const parentOfYounger = parentLinks(P.peter1887).map((l) => l.parentId);
     expect(parentOfYounger).not.toContain(P.peterAeldre);
     expect(parentLinks(P.vilhelm1861).map((l) => l.parentId)).toContain(P.peterAeldre);
-    expect(events.filter((e) => e.personIds.includes(P.peterAeldre) && e.type === 'fødsel')).toHaveLength(0);
+    const elder = events.filter((e) => e.personIds.includes(P.peterAeldre) && e.type === 'fødsel');
+    expect(elder).toHaveLength(1);
+    expect(elder[0]).toMatchObject({ status: 'trykt', date: { year: 1819 } });
   });
 
   it('de to Inger Kristine Juhl holdes adskilt, og Juhl/Birch-grenen er ikke forbundet', () => {
@@ -155,7 +157,7 @@ describe('relationer', () => {
     expect(parentLinks(P.marie)).toHaveLength(0);
   });
 
-  it('Ingers søskende er kirkebogsbelagt, og Helenes forældre er kun sandsynlige', () => {
+  it('Ingers søskende og Helenes forældre er kirkebogsbelagt', () => {
     for (const id of [P.mariane, P.inger, P.jorgenJuhl]) {
       const ls = parentLinks(id);
       expect(ls.map((l) => l.parentId).sort()).toEqual([P.christianJuhl, P.helene].sort());
@@ -163,7 +165,42 @@ describe('relationer', () => {
     }
     const hl = parentLinks(P.helene);
     expect(hl.map((l) => l.parentId).sort()).toEqual([P.jorgenKnudsen, P.marenMargrethe].sort());
-    expect(hl.every((l) => l.status === 'sandsynlig')).toBe(true);
+    expect(hl.every((l) => l.status === 'kirkebog')).toBe(true);
+    expect(unions.find((u) => u.id === 'u-christian-helene')!.marriageEventId).toBe('ev-christian-helene-vielse');
+  });
+
+  it('Juhl-anerne: udlagt far oprettes ikke, og private forældre til Inger Magdalene indsættes ikke', () => {
+    expect(parentLinks(P.christianJuhl).map((l) => l.parentId).sort()).toEqual([P.ingerMagdalene, P.jensClausen].sort());
+    const jens = parentLinks(P.jensClausen);
+    expect(jens.map((l) => l.parentId)).toEqual([P.gunder]);
+    expect(people.some((p) => /Claus Juhl|Orlof|Benjamin Petersen/.test(p.name))).toBe(false);
+    expect(parentLinks(P.ingerMagdalene)).toHaveLength(0);
+  });
+
+  it('Agnete Marie er Emils søster, men Koppel-familien er ikke oprettet', () => {
+    expect(parentLinks(P.agnete).map((l) => l.parentId).sort()).toEqual([P.andrine, P.jensPeter].sort());
+    expect(parentLinks(P.agnete).every((l) => l.status === 'kirkebog')).toBe(true);
+    expect(people.some((p) => /Koppel/.test(p.name))).toBe(false);
+    expect(unionsOf(P.agnete)).toHaveLength(0);
+  });
+
+  it('Rikard og Karen: kun sandsynligt ægteskab, og Bernatovicz-drengene er ikke oprettet', () => {
+    expect(unions.find((u) => u.id === 'u-rikard-karen')!.status).toBe('sandsynlig');
+    expect(people.some((p) => /Bernatovicz|Leonid|Oleg/.test(p.name))).toBe(false);
+    expect(parentChild.some((l) => l.parentId === P.rikard || l.parentId === P.karenBjeld)).toBe(false);
+    expect(events.find((e) => e.type === 'død' && e.personIds.includes(P.rikard))!.date).toEqual({ precision: 'exact', year: 1949, month: 2, day: 15 });
+  });
+
+  it('Lærer Neisig får ikke Asger som bevist navn', () => {
+    const n = personById.get(P.neisig)!;
+    expect(n.name).toBe('Lærer Neisig');
+    expect(n.variants.filter((v) => /Asger/.test(v.value)).every((v) => v.status === 'sandsynlig')).toBe(true);
+  });
+
+  it('Sigurd og Vibekes efterkommere vises ikke, og pladsholderen siger hvorfor', () => {
+    expect(emptyChildrenText(['u-sigurd-vibeke'])).toMatch(/nulevende/);
+    expect(emptyChildrenText(['u-emil-annasofie'])).toBe('Børn endnu ikke dokumenteret');
+    expect(sources.some((s) => /firmaregister|Lauridsen|El-erhverv/i.test(s.title))).toBe(false);
   });
 
   it('Juhl-sidegrenen indsætter hverken Ejner Juhl Larsen eller et usikkert pigenavn som fakta', () => {
@@ -231,7 +268,7 @@ describe('datoer', () => {
   });
 
   it('ukendte datoer opfindes ikke', () => {
-    for (const id of [P.peterAeldre, P.alvilda, P.andreasHald, P.anneMalene, P.annaSofie, P.neisig, P.sigurdViby, P.jorgenKnudsen, P.marenMargrethe]) {
+    for (const id of [P.andreasHald, P.anneMalene, P.annaSofie, P.neisig, P.sigurdViby, P.jorgenKnudsen, P.marenMargrethe]) {
       expect(events.some((e) => (e.type === 'fødsel' || e.type === 'død') && e.personIds.includes(id) && e.date.precision !== 'unknown')).toBe(false);
     }
     for (const id of [P.hilmar, P.inger, P.vibeke, P.mariane, P.christianJuhl, P.helene]) {
@@ -239,8 +276,8 @@ describe('datoer', () => {
     }
   });
 
-  it('Christians fødsel bygger kun på folketællingen, og Helenes kirkebogsdato har forrang', () => {
-    expect(birth(P.christianJuhl).status).toBe('folketaelling');
+  it('Christians fødsel er kirkebogsbelagt, og Helenes kirkebogsdato har forrang for folketællingen', () => {
+    expect(birth(P.christianJuhl)).toMatchObject({ status: 'kirkebog', date: { year: 1862, month: 7, day: 7 } });
     expect(birth(P.helene).date).toEqual({ precision: 'exact', year: 1860, month: 9, day: 16 });
   });
 });
